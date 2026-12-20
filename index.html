@@ -120,17 +120,10 @@ a{color:var(--goldd)}
   <div class="halo"></div>
   <div class="whole" id="sw"></div>
   <p class="hint">EINLADUNG ÖFFNEN<small>zum Öffnen tippen</small></p>
-  <p class="dmtip" id="dmTip" hidden>Tipp: Im Hellmodus sieht die Einladung schöner aus</p>
+  <p class="dmtip" id="dmTip" hidden>Farben wirken ungewöhnlich? Im Hellmodus sieht die Einladung schöner aus.</p>
   <script>
-  // Samsung Internet recolours pages in dark mode and offers no opt-out, so only those guests get the tip
-  (() => {
-    const tip = document.getElementById('dmTip');
-    const isSamsung = /SamsungBrowser/i.test(navigator.userAgent);
-    const dark = window.matchMedia('(prefers-color-scheme: dark)');
-    const update = () => { tip.hidden = !(isSamsung && dark.matches); };
-    update();
-    dark.addEventListener?.('change', update);
-  })();
+  // Samsung Internet recolours pages in dark mode without reporting it to the page, so every Samsung Internet guest gets the tip
+  if (/SamsungBrowser/i.test(navigator.userAgent)) document.getElementById('dmTip').hidden = false;
   </script>
   <button type="button" id="openBtn" aria-label="Einladung öffnen"></button>
 </div>
