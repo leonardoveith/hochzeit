@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Anna und Leonardo//Hochzeit//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hochzeit-anna-leonardo-20270619@einladung
+DTSTAMP:20261220T120000Z
+DTSTART:20270619T123000Z
+DTEND:20270620T000000Z
+SUMMARY:Hochzeit Anna & Leonardo
+LOCATION:Kirche St. Katharina\, Trier-Kernscheid
+DESCRIPTION:Kirchliche Trauung um 14:30 Uhr\, danach Feier im Bürgerhaus Kernscheid.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Morgen ist die Hochzeit von Anna & Leonardo
+END:VALARM
+END:VEVENT
+END:VCALENDAR
