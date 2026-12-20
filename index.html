@@ -6,6 +6,7 @@
 <title>Anna &amp; Leonardo</title>
 <meta name="description" content="Einladung zur Hochzeit von Anna und Leonardo · Samstag, 19. Juni 2027 · Trier-Kernscheid">
 <meta name="theme-color" content="#8a9a77">
+<meta name="color-scheme" content="only light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Anna &amp; Leonardo · 19. Juni 2027">
 <meta property="og:description" content="Wir heiraten! Tippt auf den Link und öffnet das Siegel.">
@@ -25,7 +26,9 @@
    COLOUR ivory paper, pale sage, olive ink, one gold accent
    TYPE   Pinyon Script for names, Cormorant Garamond display, EB Garamond text
    LAYOUT one card per screen on phone and laptop; calm full-width bands below */
-:root{color-scheme:light;--paper:#fbf8f1;--ivory:#f3ede0;--sage:#b7c3a5;--sage2:#cfd8c1;--deep:#5c6849;--ink:#3e4433;--soft:#6b705c;--gold:#a88452;--goldd:#7f6238;--line:#d9cdb3}
+:root{color-scheme:only light;--paper:#fbf8f1;--ivory:#f3ede0;--sage:#b7c3a5;--sage2:#cfd8c1;--deep:#5c6849;--ink:#3e4433;--soft:#6b705c;--gold:#a88452;--goldd:#7f6238;--line:#d9cdb3}
+/* Samsung Internet only skips its own dark recolouring when a page handles dark mode itself */
+@media (prefers-color-scheme: dark){:root{color-scheme:only light;--paper:#fbf8f1}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
