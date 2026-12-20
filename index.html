@@ -360,7 +360,14 @@ textarea{min-height:90px;resize:vertical}
 .hintx{font-weight:400;color:var(--soft)}
 .more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
 .more[hidden],.more>div[hidden]{display:none!important}
-.send{margin:0;text-align:center;font-size:16px;color:var(--soft)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{background:var(--paper);border-radius:16px;padding:clamp(28px,5vw,48px);text-align:center;display:grid;gap:10px;justify-items:center}
+.done[hidden],form[hidden]{display:none}
+.calnote{text-align:center;margin:28px 0 10px;font-size:16px}
+.act.cal{margin:0}
+.done .script{font-size:44px;line-height:1.1;color:var(--deep);margin:0}
+.done p{margin:0;max-width:30em}
+#sendBtn[disabled]{opacity:.6;cursor:wait}
 .send b{color:var(--ink);font-weight:500}
 .err{color:#9b3b2a;margin:0;font-size:15px;min-height:1em}
 .act{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
@@ -371,7 +378,7 @@ textarea{min-height:90px;resize:vertical}
   <div class="wrap">
     <h2 class="rv">Seid ihr dabei?</h2>
     <p class="sub rv">Bitte gebt uns bis zum <b>1. April 2027</b> Bescheid.</p>
-    <form id="rf" class="rv" novalidate>
+    <form id="rf" class="rv" novalidate data-endpoint="https://script.google.com/macros/s/AKfycbzbFTRbW3VQc0NvHUOPxnzLQRGHom62_yK_ZPvkYH7K8RWg-Ik4_5T7APCusXFlewBJ/exec">
       <div><label for="fName">Dein Name</label><input id="fName" type="text" autocomplete="name" placeholder="Vor- und Nachname"></div>
       <div><span class="lbl">Eure Antwort</span>
         <div class="seg" role="radiogroup"><input type="radio" name="ans" id="aYes" value="yes" checked><label for="aYes">Wir kommen gern</label><input type="radio" name="ans" id="aNo" value="no"><label for="aNo">Leider nicht</label></div>
@@ -388,10 +395,17 @@ textarea{min-height:90px;resize:vertical}
       </div>
       <div><label for="fMsg">Nachricht an uns (optional)</label><textarea id="fMsg"></textarea></div>
       <p class="err" id="fErr" aria-live="polite"></p>
-      <p class="send">Eure Antwort öffnet sich als fertige WhatsApp-Nachricht. Schickt sie bitte als <b>Direktnachricht an Leonardo oder Anna</b>.</p>
-      <div class="act"><a class="btn solid wa" id="waLeo" data-phone="" href="https://api.whatsapp.com/send">An Leonardo senden</a><a class="btn solid wa" id="waAnna" data-phone="" href="https://api.whatsapp.com/send">An Anna senden</a></div>
-      <div class="act"><a class="btn" id="calBtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Hochzeit%20Anna%20%26%20Leonardo&amp;dates=20270619T143000%2F20270620T020000&amp;ctz=Europe%2FBerlin&amp;location=Kirche%20St.%20Katharina%2C%20Trier-Kernscheid&amp;details=Kirchliche%20Trauung%20um%2014%3A30%20Uhr%2C%20danach%20Feier%20im%20B%C3%BCrgerhaus%20Kernscheid">Google Kalender</a><a class="btn" id="icsBtn" href="hochzeit.ics">Apple Kalender</a></div>
+      <div class="hp" aria-hidden="true"><label for="fWeb">Website</label><input id="fWeb" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="act"><button type="submit" class="btn solid" id="sendBtn">Antwort senden</button></div>
     </form>
+    <div class="done" id="done" hidden aria-live="polite">
+      <p class="script" id="doneTitle">Danke!</p>
+      <p id="doneText"></p>
+      <button type="button" class="btn" id="again">Antwort ändern</button>
+    </div>
+    <p class="calnote">Den Termin gleich im Kalender speichern:</p>
+    <div class="act cal"><a class="btn" id="calBtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Hochzeit%20Anna%20%26%20Leonardo&amp;dates=20270619T143000%2F20270620T020000&amp;ctz=Europe%2FBerlin&amp;location=Kirche%20St.%20Katharina%2C%20Trier-Kernscheid&amp;details=Kirchliche%20Trauung%20um%2014%3A30%20Uhr%2C%20danach%20Feier%20im%20B%C3%BCrgerhaus%20Kernscheid">Google Kalender</a><a class="btn" id="icsBtn" href="hochzeit.ics">Apple Kalender</a></div>
+
   </div>
 </section>
 </main>
@@ -768,10 +782,9 @@ footer p{margin:8px 0 0;letter-spacing:.2em;font:500 15px/1.4 "Cormorant Garamon
     }
   }
 
-  // RSVP → prefilled WhatsApp message, sent directly to Leonardo or Anna
+  // RSVP → saved straight into the couple's Google Sheet via Apps Script
   const form = document.getElementById('rf');
   const $ = id => document.getElementById(id);
-  const waBtns = [...document.querySelectorAll('.wa')];
   const extra = [2, 3, 4, 5, 6].map(n => $('fP' + n));
   const count = () => Number($('fCount').value) + 1;
   const build = () => {
@@ -779,30 +792,52 @@ footer p{margin:8px 0 0;letter-spacing:.2em;font:500 15px/1.4 "Cormorant Garamon
     $('yesOnly').style.display = yes ? '' : 'none';
     $('more').hidden = !yes || c < 2;
     extra.forEach((el, i) => { el.parentElement.hidden = i + 2 > c; });
-    const name = $('fName').value.trim() || '–';
-    const lines = ['Hochzeit Anna & Leonardo, 19.06.2027'];
-    if (yes) {
-      const names = [name, ...extra.slice(0, c - 1).map(el => el.value.trim() || '–')];
-      lines.push(`Antwort: Wir kommen gern (${c} ${c === 1 ? 'Person' : 'Personen'})`, (c === 1 ? 'Name: ' : 'Namen: ') + names.join(', '));
-    } else lines.push('Name: ' + name, 'Antwort: Leider können wir nicht kommen');
-    if ($('fMsg').value.trim()) lines.push('Nachricht: ' + $('fMsg').value.trim());
-    const text = encodeURIComponent(lines.join('\n'));
-    waBtns.forEach(b => {
-      const phone = (b.dataset.phone || '').replace(/\D/g, '');
-      b.href = (phone ? `https://wa.me/${phone}?text=` : 'https://api.whatsapp.com/send?text=') + text;
-    });
+  };
+  const showDone = (yes, name) => {
+    form.hidden = true;
+    $('done').hidden = false;
+    $('doneTitle').textContent = yes ? 'Wir freuen uns!' : 'Schade!';
+    $('doneText').textContent = yes
+      ? `Danke, ${name}! Eure Zusage ist bei uns angekommen. Wir sehen uns am 19. Juni.`
+      : `Danke, ${name}, für eure Rückmeldung. Schade, dass ihr nicht dabei sein könnt.`;
   };
   form.addEventListener('input', () => { $('fErr').textContent = ''; build(); });
   form.addEventListener('change', build);
-  form.addEventListener('submit', e => e.preventDefault());
-  waBtns.forEach(b => b.addEventListener('click', e => {
-    const missing = [$('fName'), ...($('aYes').checked ? extra.slice(0, count() - 1) : [])].find(el => !el.value.trim());
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const yes = $('aYes').checked, c = yes ? count() : 0;
+    const missing = [$('fName'), ...(yes ? extra.slice(0, c - 1) : [])].find(el => !el.value.trim());
     if (missing) {
-      e.preventDefault();
       $('fErr').textContent = missing === $('fName') ? 'Bitte trag deinen Namen ein.' : 'Bitte tragt die Namen aller Personen ein.';
       missing.focus();
-    } else $('fErr').textContent = '';
-  }));
+      return;
+    }
+    const name = $('fName').value.trim();
+    const payload = {
+      name,
+      answer: yes ? 'yes' : 'no',
+      count: c,
+      names: [name, ...(yes ? extra.slice(0, c - 1).map(el => el.value.trim()) : [])].join(', '),
+      message: $('fMsg').value.trim(),
+      website: $('fWeb').value
+    };
+    const btn = $('sendBtn');
+    btn.disabled = true; btn.textContent = 'Wird gesendet …';
+    const opts = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) };
+    // no-cors: Google's reply can't be read cross-site, but the request arrives; a network failure still throws
+    let sent = false;
+    try { await fetch(form.dataset.endpoint, { ...opts, mode: 'no-cors' }); sent = true; } catch (err) { sent = false; }
+    btn.disabled = false; btn.textContent = 'Antwort senden';
+    if (sent) {
+      try { localStorage.setItem('hochzeit-antwort', JSON.stringify({ yes, name })); } catch (err) {}
+      showDone(yes, name);
+      $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      $('fErr').textContent = 'Das hat leider nicht geklappt. Bitte prüft eure Internetverbindung und versucht es noch einmal.';
+    }
+  });
+  $('again').addEventListener('click', () => { $('done').hidden = true; form.hidden = false; });
+  try { const prev = JSON.parse(localStorage.getItem('hochzeit-antwort') || 'null'); if (prev && prev.name) showDone(prev.yes, prev.name); } catch (err) {}
   build();
 }
 </script>
