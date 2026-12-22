@@ -1453,6 +1453,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
   const form = document.getElementById('rf');
   const $ = id => document.getElementById(id);
   const extra = [2, 3, 4, 5, 6].map(n => $('fP' + n));
+  let saved = {};
   const count = () => Number($('fCount').value) + 1;
   const build = () => {
     const yes = $('aYes').checked, c = count();
@@ -1481,7 +1482,10 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
       return;
     }
     const name = $('fName').value.trim();
+    // The same random id on every send lets the sheet replace this guest's earlier row
+    saved = { ...saved, id: saved.id || 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10) };
     const payload = {
+      id: saved.id,
       name,
       answer: yes ? 'yes' : 'no',
       count: c,
@@ -1497,7 +1501,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
     try { await fetch(form.dataset.endpoint, { ...opts, mode: 'no-cors' }); sent = true; } catch (err) { sent = false; }
     btn.disabled = false; btn.textContent = 'Antwort senden';
     if (sent) {
-      try { localStorage.setItem('hochzeit-antwort', JSON.stringify({ yes, name })); } catch (err) {}
+      try { saved = { id: saved.id, yes, name, count: $('fCount').value, extra: extra.map(el => el.value.trim()), message: payload.message }; localStorage.setItem('hochzeit-antwort', JSON.stringify(saved)); } catch (err) {}
       showDone(yes, name);
       if (yes) celebrate($('done'));
       $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1506,7 +1510,14 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
     }
   });
   $('again').addEventListener('click', () => { $('done').hidden = true; form.hidden = false; });
-  try { const prev = JSON.parse(localStorage.getItem('hochzeit-antwort') || 'null'); if (prev && prev.name) showDone(prev.yes, prev.name); } catch (err) {}
+  try { const prev = JSON.parse(localStorage.getItem('hochzeit-antwort') || 'null');
+    if (prev && prev.name) {
+      saved = prev; showDone(prev.yes, prev.name);
+      // so "Antwort ändern" starts from what was sent last time
+      $('fName').value = prev.name; $(prev.yes ? 'aYes' : 'aNo').checked = true; $('fCount').value = prev.count || '0'; $('fMsg').value = prev.message || '';
+      (prev.extra || []).forEach((v, i) => { if (extra[i]) extra[i].value = v; });
+    }
+  } catch (err) {}
   build();
 
   // ===== Lebendig: ambient motion and finer details =====
