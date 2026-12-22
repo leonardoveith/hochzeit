@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einladungen verschicken</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* the evening from the end of the invitation: dusk sky, lamplight, meadow */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b2119);--ink:light-dark(#262d20,#efeadb);--soft:light-dark(#5f6753,#b3b79f);--line:light-dark(#d9ddce,#39412f);--field:light-dark(#f5f7f0,#242c1f);--leaf:light-dark(#4d5a36,#c3cfa4);--onleaf:light-dark(#fff,#1b2119);--warn:light-dark(#a1480f,#ffb479)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:860px;margin:0 auto;padding-inline:16px}
+button,.btn{font:600 15px/1 Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--leaf);background:none;color:var(--leaf);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.main{background:var(--leaf);color:var(--onleaf)}
+input,textarea,select{font:16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+:focus-visible{outline:3px solid #e2a13c;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:linear-gradient(#27313a,#46504a 48%,#a9845f 82%,#dba56e);color:#fdf3dc;padding-top:28px;overflow:hidden}
+h1{font:600 clamp(34px,8vw,52px)/1.02 "Cormorant Garamond",Georgia,serif;margin:0;text-wrap:balance}
+.top p{margin:10px 0 0;max-width:44ch}
+.string{display:block;width:100%;height:150px;margin-top:6px}
+.string circle{fill:#5d5a49;transition:fill .5s}
+.string .halo{fill:#ffcf7a;opacity:0;transition:opacity .6s}
+.string .on{fill:#ffedbd}.string .on+.halo{opacity:.38}
+</style>
+<header class="top"><div class="in">
+<h1>Einladungen verschicken</h1>
+<p><b id="count">Die Liste wird geladen …</b> <span id="countText"></span></p>
+</div><svg class="string" id="string" aria-hidden="true"></svg></header>
+
+<style>
+.how{padding-block:22px 8px}
+.how ol{margin:0;padding-left:1.3em;max-width:62ch}
+details{margin-top:14px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+details label{display:block;margin:0 0 14px;font-weight:500}
+details textarea{margin-top:6px;min-height:104px;resize:vertical}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding-block:18px 4px}
+.tabs button{border-color:var(--line);color:var(--ink)}
+.tabs [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+</style>
+<main class="in">
+<section class="how">
+<ol>
+<li>Anrede prüfen und wenn nötig ändern.</li>
+<li>Auf <b>WhatsApp</b> tippen, den Gast auswählen, absenden. Oder auf <b>Kopieren</b> und selbst einfügen.</li>
+<li>Häkchen bei <b>Verschickt</b> setzen.</li>
+</ol>
+<details><summary>Nachrichtentext ändern</summary>
+<label>Für eine Person<textarea id="tDu"></textarea></label>
+<label>Für mehrere<textarea id="tIhr"></textarea></label>
+<p style="color:var(--soft);margin-top:0">{anrede} und {link} werden bei jedem Gast automatisch ersetzt.</p>
+</details>
+</section>
+<div class="tabs" role="group" aria-label="Filter">
+<button type="button" data-f="alle" aria-pressed="true">Alle</button>
+<button type="button" data-f="offen" aria-pressed="false">Noch offen</button>
+<button type="button" data-f="pruefen" aria-pressed="false">Zu prüfen</button>
+</div>
+<p id="state" role="status" style="color:var(--soft)">Einen Moment …</p>
+
+<style>
+h2{font:600 28px/1.1 "Cormorant Garamond",Georgia,serif;margin:30px 0 6px}
+.g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:16px 0;border-top:1.5px solid var(--line)}
+.g .who{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;grid-column:1/-1}
+.g .who b{font-size:17px}
+.g .who small{font-size:14px;color:var(--soft)}
+.g .note{grid-column:1/-1;margin:0;font-size:14.5px;color:var(--warn)}
+.acts{display:flex;gap:8px;align-items:center}
+.sent{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer;white-space:nowrap}
+.sent input{width:24px;height:24px;accent-color:#c98a26;margin:0}
+.g.done .who b{color:var(--soft)}
+.g .foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.x{border-color:transparent;color:var(--soft);padding:0 8px;font-weight:500}
+.off{opacity:.4;pointer-events:none}
+@media(max-width:640px){.g{grid-template-columns:minmax(0,1fr)}.acts>*{flex:1}}
+</style>
+<div id="list"></div>
+
+<style>
+.add{margin:34px 0 60px;padding:18px;border-radius:14px;background:var(--field)}
+.add h2{margin-top:0}
+.add form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+.add input,.add select{background:var(--bg);margin-top:4px}
+.add button{grid-column:1/-1}
+@media(max-width:640px){.add form{grid-template-columns:minmax(0,1fr)}}
+.give{margin-bottom:0}.give+.add{margin-top:16px}
+.give p{margin:0 0 10px;max-width:62ch}
+.pick{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#27313a;color:#fdf3dc;border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;max-width:calc(100% - 24px);box-shadow:0 8px 30px rgba(0,0,0,.35);min-height:52px}
+.toast button{border-color:#ffcf7a;color:#ffcf7a}
+</style>
+<section class="add"><h2>Gast hinzufügen</h2>
+<form id="add">
+<label>Name in der Liste<input id="aName" required maxlength="60" placeholder="z. B. Tante Rosa"></label>
+<label>Anrede<input id="aGreet" required maxlength="60" placeholder="z. B. Liebe Rosa"></label>
+<label>Gruppe<select id="aGroup"></select></label>
+<button class="main">Hinzufügen</button>
+</form></section>
+</main>
+<div class="toast" id="toast" role="status" hidden><span></span><button type="button" hidden>Rückgängig</button></div>
+
+<script>
+{
+const SITE = 'https://leonardoveith.github.io/hochzeit/';
+const GROUPS = ['Familie Anna', 'Freunde Anna', 'Familie Leonardo', 'Trauzeugen', 'Freunde Leonardo'];
+const TEXT = {
+  du: '{anrede}, wir heiraten! Für dich haben wir eine Einladung vorbereitet. Tipp auf den Link und öffne das Siegel:\n{link}',
+  ihr: '{anrede}, wir heiraten! Für euch haben wir eine Einladung vorbereitet. Tippt auf den Link und öffnet das Siegel:\n{link}'
+};
+const $ = id => document.getElementById(id);
+const rows = new Map();
+// The list lives only in this browser. The link that opened the page carries the guests after the #,
+// a part that browsers never send to the server.
+const openStore = async () => {
+  const KEY = 'hochzeit-versand', listeners = [];
+  let S = { docs: {}, gone: {} };
+  try { const old = JSON.parse(localStorage.getItem(KEY) || 'null'); if (old && old.docs) S = { docs: old.docs, gone: old.gone || {} }; } catch (e) {}
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} listeners.forEach(f => f()); };
+  const tag = d => d.group + '|' + d.name;
+  const m = /^#l=([\w-]+)$/.exec(location.hash);
+  if (m) {
+    try {
+      const raw = new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
+      const have = new Set(Object.values(S.docs).filter(d => d.name).map(tag));
+      raw.split('\n').slice(0, 200).forEach((line, i) => {
+        const p = /^(\d)(!?)([^|]{1,60})\|([^|]{0,60})$/.exec(line); if (!p || !GROUPS[p[1]]) return;
+        const d = { n: Date.now() + i, name: p[3], greet: p[4], group: GROUPS[p[1]], sent: false, note: p[2] ? 'Lieber oder Liebe? Bitte prüfen.' : / mit Begleitung$/.test(p[4]) ? 'Noch schöner mit beiden Namen, z. B. „Liebe Lisa und lieber Tom“.' : '' };
+        if (!have.has(tag(d)) && !S.gone[tag(d)]) S.docs['gaeste/g' + d.n] = d;
+      });
+      history.replaceState(null, '', location.pathname); keep();
+    } catch (e) {}
+  }
+  const snap = path => ({ id: path.split('/').pop(), exists: path in S.docs, data: () => S.docs[path], metadata: { fromCache: false } });
+  const listen = f => { listeners.push(f); f(); };
+  const doc = path => ({
+    async set(d) { S.docs[path] = { ...d }; if (d.name) delete S.gone[tag(d)]; keep(); },
+    async update(d) { S.docs[path] = { ...S.docs[path], ...d }; keep(); },
+    async delete() { const d = S.docs[path]; if (d && d.name) S.gone[tag(d)] = 1; delete S.docs[path]; keep(); },
+    onSnapshot(f) { listen(() => f(snap(path))); }
+  });
+  const collection = name => ({
+    orderBy: field => ({ onSnapshot(f) { listen(() => { const docs = Object.keys(S.docs).filter(k => k.startsWith(name + '/')).sort((a, b) => S.docs[a][field] - S.docs[b][field]).map(snap); f({ docs, empty: !docs.length, metadata: { fromCache: false } }); }); } }),
+    add: d => doc(name + '/x' + Date.now()).set(d)
+  });
+  return { doc, collection };
+};
+
+let db = null, guests = [], text = { ...TEXT }, filter = 'alle', loaded = false;
+
+// The same rules as on the invitation: anything else would not be shown there
+const valid = t => t.length <= 60 && /^(Liebe|Lieber|Liebes|Ihr Lieben|Hallo|Querida|Querido|Queridos|Oi|Olá)(?=[ ,]|$)/.test(t) && !/^(Liebe|Lieber|Liebes|Hallo|Querida|Querido|Queridos|Oi|Olá)$/.test(t) && /^[\p{L}\p{M} .,&'’+-]+$/u.test(t);
+const several = t => /( und | & |,| e |mit Begleitung|Familie|Lieben|Queridos)/.test(t);
+const clean = t => t.replace(/\s+/g, ' ').trim();
+const link = t => SITE + '#' + encodeURIComponent(t.replace(/-/g, '--').replace(/ /g, '-')).replace(/%2C/g, ',');
+const message = t => (several(t) ? text.ihr : text.du).split('{anrede}').join(t).split('{link}').join(link(t));
+
+let hide = 0;
+const toast = (msg, undo) => {
+  const [s, b] = $('toast').children;
+  s.textContent = msg; b.hidden = !undo; b.onclick = () => { $('toast').hidden = true; undo(); };
+  $('toast').hidden = false; clearTimeout(hide); hide = setTimeout(() => { $('toast').hidden = true; }, undo ? 7000 : 2600);
+};
+const save = async (id, data) => {
+  try { await db.doc('gaeste/' + id).update(data); }
+  catch (e) { toast('Das wurde nicht gespeichert. Bitte noch einmal versuchen.'); }
+};
+
+const make = g => {
+  const el = document.createElement('div');
+  el.className = 'g';
+  el.innerHTML = '<div class="who"><b></b><small></small></div><p class="note"></p><input type="text" maxlength="60" aria-label="Anrede"><div class="acts"><a class="btn main" target="_blank" rel="noopener">WhatsApp</a><button type="button">Kopieren</button></div><div class="foot"><label class="sent"><input type="checkbox">Verschickt</label><button type="button" class="x">Entfernen</button></div>';
+  const q = s => el.querySelector(s), r = { el, name: q('b'), info: q('small'), note: q('.note'), greet: q('input[type=text]'), wa: q('a'), copy: q('.acts button'), sent: q('input[type=checkbox]'), del: q('.x'), g };
+  r.greet.id = 'g-' + g.id; r.sent.id = 's-' + g.id;
+  r.greet.oninput = () => paint(r);
+  r.greet.onchange = () => { const t = clean(r.greet.value); r.greet.value = t; if (t !== r.g.greet) { r.g = { ...r.g, greet: t }; save(r.g.id, { greet: t, note: '' }); } paint(r); };
+  r.copy.onclick = async () => { try { await navigator.clipboard.writeText(message(clean(r.greet.value))); toast('Nachricht mit Link kopiert.'); } catch (e) { toast('Kopieren wurde vom Browser blockiert.'); } };
+  r.sent.onchange = () => { r.g = { ...r.g, sent: r.sent.checked }; save(r.g.id, { sent: r.sent.checked }); guests = guests.map(x => x.id === r.g.id ? r.g : x); head(); paint(r); };
+  r.del.onclick = async () => {
+    const old = { ...r.g }; delete old.id;
+    try { await db.doc('gaeste/' + r.g.id).delete(); toast(old.name + ' entfernt.', () => db.doc('gaeste/' + r.g.id).set(old)); } catch (e) { toast('Das hat nicht geklappt.'); }
+  };
+  rows.set(g.id, r);
+  return r;
+};
+// Updates one row in place, so a field being typed in is never replaced
+const paint = r => {
+  const g = r.g, t = clean(r.greet.value), ok = valid(t);
+  r.name.textContent = g.name;
+  r.info.textContent = ok ? (several(t) ? 'Text für mehrere' : 'Text für eine Person') : '';
+  r.note.textContent = !ok ? (/^\p{L}+$/u.test(t) || !t ? 'Hier fehlt noch der Name.' : 'Die Anrede muss mit Liebe, Lieber, Ihr Lieben oder Hallo beginnen.') : g.note || '';
+  r.note.hidden = !r.note.textContent;
+  r.wa.classList.toggle('off', !ok); r.copy.classList.toggle('off', !ok); r.copy.disabled = !ok;
+  if (ok) r.wa.href = 'https://wa.me/?text=' + encodeURIComponent(message(t)); else r.wa.removeAttribute('href');
+  r.sent.checked = !!g.sent;
+  r.el.classList.toggle('done', !!g.sent);
+};
+const head = () => {
+  const n = guests.length, s = guests.filter(g => g.sent).length;
+  $('count').textContent = n ? s + ' von ' + n + ' verschickt.' : 'Noch keine Gäste in der Liste. Füge unten jemanden hinzu.';
+  $('countText').textContent = n && s === n ? 'Alle Lichter brennen, geschafft!' : n ? 'Für jede verschickte Einladung geht ein Licht an.' : '';
+  bulbs(n, s);
+};
+const bulbs = (n, s) => {
+  const svg = $('string'), W = svg.clientWidth || 360, per = W < 600 ? 16 : 30, lines = Math.max(1, Math.ceil(n / per));
+  svg.setAttribute('viewBox', `0 0 ${W} 150`);
+  let out = '', i = 0;
+  for (let l = 0; l < lines; l++) {
+    const y = 16 + l * (100 / lines), sag = 30, k = Math.min(per, n - l * per);
+    out += `<path d="M-10 ${y}Q${W / 2} ${y + sag * 2} ${W + 10} ${y}" fill="none" stroke="#2c2f26" stroke-width="1.4"/>`;
+    for (let j = 0; j < k; j++, i++) { const t = (j + .5) / k, x = -10 + (W + 20) * t, yy = y + 4 * sag * t * (1 - t) + 6; out += `<circle class="${i < s ? 'on' : ''}" cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="4.6"/><circle class="halo" cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="13"/>`; }
+  }
+  svg.innerHTML = out;
+};
+const show = () => {
+  const list = $('list'), seen = new Set();
+  GROUPS.concat(guests.map(g => g.group).filter(x => !GROUPS.includes(x))).filter((x, i, a) => a.indexOf(x) === i).forEach(name => {
+    const mine = guests.filter(g => g.group === name);
+    let sec = [...list.children].find(s => s.dataset.g === name);
+    if (!mine.length) { if (sec) sec.remove(); return; }
+    if (!sec) { sec = document.createElement('section'); sec.dataset.g = name; const h = document.createElement('h2'); h.textContent = name; sec.append(h); list.append(sec); }
+    let any = false;
+    mine.forEach(g => {
+      seen.add(g.id);
+      const old = rows.get(g.id), r = old || make(g);
+      r.g = g;
+      if (document.activeElement !== r.greet) r.greet.value = g.greet || '';
+      paint(r);
+      if (!old) sec.append(r.el);
+      const vis = filter === 'alle' || (filter === 'offen' && !g.sent) || (filter === 'pruefen' && !g.sent && (!valid(g.greet || '') || g.note));
+      r.el.hidden = !vis; any = any || vis;
+    });
+    sec.hidden = !any;
+  });
+  rows.forEach((r, id) => { if (!seen.has(id)) { r.el.remove(); rows.delete(id); } });
+  const none = guests.length && ![...rows.values()].some(r => !r.el.hidden);
+  $('state').textContent = none ? (filter === 'offen' ? 'Alle Einladungen sind verschickt.' : 'Hier gibt es nichts mehr zu prüfen.') : '';
+  $('state').hidden = !none;
+  head();
+};
+
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('.tabs button').forEach(o => o.setAttribute('aria-pressed', o === b)); show(); });
+$('aGroup').append(...GROUPS.map(g => new Option(g, g)));
+$('add').onsubmit = async e => {
+  e.preventDefault();
+  const name = clean($('aName').value), greet = clean($('aGreet').value);
+  if (!db) return toast('Die Liste ist gerade nicht erreichbar.');
+  if (!valid(greet)) return toast('Die Anrede muss mit Liebe, Lieber, Ihr Lieben oder Hallo beginnen.');
+  try { await db.collection('gaeste').add({ n: Date.now(), name, greet, group: $('aGroup').value, note: '', sent: false }); $('aName').value = $('aGreet').value = ''; toast(name + ' ist in der Liste.'); }
+  catch (err) { toast('Das wurde nicht gespeichert. Bitte noch einmal versuchen.'); }
+};
+[['tDu', 'du'], ['tIhr', 'ihr']].forEach(([id, k]) => {
+  $(id).value = text[k];
+  $(id).onchange = async () => {
+    const v = $(id).value.trim() || TEXT[k];
+    if (!v.includes('{link}')) { toast('Im Text fehlt {link}, sonst kommt keine Einladung an.'); return; }
+    text = { ...text, [k]: v }; rows.forEach(paint);
+    try { await db.doc('texte/nachricht').set(text); toast('Text gespeichert.'); } catch (e) { toast('Der Text wurde nicht gespeichert.'); }
+  };
+});
+let W = 0; const wide = new ResizeObserver(() => { const w = $('string').clientWidth; if (w !== W) { W = w; if (loaded) head(); } }); wide.observe($('string'));
+
+(async () => {
+  db = await openStore();
+  if (!db) { $('count').textContent = 'Die Liste ist hier nicht verfügbar.'; $('state').textContent = 'Bitte öffne die Seite angemeldet auf claude.ai.'; return; }
+  const late = setTimeout(() => { $('state').hidden = false; $('state').textContent = 'Die Liste ist gerade nicht erreichbar. Es wird weiter versucht.'; }, 10000);
+  const fail = () => { clearTimeout(late); $('state').hidden = false; $('state').textContent = 'Die Verbindung zur Liste ist abgebrochen. Bitte lade die Seite neu.'; };
+  db.collection('gaeste').orderBy('n').onSnapshot(s => {
+    if (!s.metadata.fromCache) clearTimeout(late);
+    if (s.metadata.fromCache && s.empty) return;
+    loaded = true; guests = s.docs.map(d => ({ ...d.data(), id: d.id })); show();
+  }, fail);
+  db.doc('texte/nachricht').onSnapshot(s => {
+    const d = s.data(); if (!s.exists || !d) return;
+    text = { du: d.du || TEXT.du, ihr: d.ihr || TEXT.ihr };
+    [['tDu', 'du'], ['tIhr', 'ihr']].forEach(([id, k]) => { if (document.activeElement !== $(id)) $(id).value = text[k]; });
+    rows.forEach(paint);
+  }, () => {});
+})();
+addEventListener('claude:export', e => e.detail.setRows && e.detail.setRows('#list', guests.map(g => ({ Gast: g.name, Gruppe: g.group, Anrede: g.greet, Link: valid(g.greet || '') ? link(g.greet) : '', Verschickt: g.sent ? 'ja' : 'nein' }))));
+}
+</script>
+</body>
+</html>
