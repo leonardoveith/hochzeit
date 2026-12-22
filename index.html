@@ -87,6 +87,8 @@ a{color:var(--goldd)}
 #gate.open .door.r .half{transform:translate(24px,16px) rotate(16deg)}
 .half svg{width:100%;height:100%;display:block;overflow:visible}
 .hint{position:absolute;left:0;right:0;top:calc(50% + var(--s)/2 + 26px);text-align:center;color:#fdfaf2;font:600 19px/1.3 "Cormorant Garamond",serif;letter-spacing:.16em;text-shadow:0 1px 3px rgba(35,45,25,.55),0 0 14px rgba(35,45,25,.35);animation:pulse 2.4s ease-in-out infinite;pointer-events:none;transition:opacity .4s}
+.forwhom{position:absolute;left:16px;right:16px;bottom:calc(50% + var(--s)/2 + 30px);margin:0;text-align:center;text-wrap:balance;color:#fbf0d2;font:clamp(38px,11vw,58px)/1.05 "Pinyon Script",cursive;text-shadow:0 1px 3px rgba(35,45,25,.6),0 0 18px rgba(35,45,25,.35);pointer-events:none}
+#gate.open .forwhom{animation:hintOut .35s ease forwards}
 .hint small{display:block;font:26px/1.4 "Pinyon Script",cursive;letter-spacing:0;margin-top:4px;color:#f3e3bd}
 #gate.open .hint{animation:hintOut .35s ease forwards}
 .dmtip{position:absolute;left:24px;right:24px;top:calc(50% + var(--s)/2 + 118px);margin:0;text-align:center;color:#f3e3bd;font:italic 15px/1.4 "EB Garamond",serif;opacity:.85;text-shadow:0 1px 3px rgba(35,45,25,.55);pointer-events:none;transition:opacity .35s}
@@ -162,6 +164,7 @@ a{color:var(--goldd)}
   <div class="whole" id="sw"></div>
   <div class="flash"></div>
   <div class="shock"></div>
+  <p class="forwhom" id="forWhom" hidden></p>
   <p class="hint">EINLADUNG ÖFFNEN<small>zum Öffnen tippen</small></p>
   <p class="dmtip" id="dmTip" hidden>Farben wirken ungewöhnlich? Im Hellmodus sieht die Einladung schöner aus.</p>
   <script>
@@ -190,6 +193,7 @@ a{color:var(--goldd)}
 .mono{margin:0 0 22px;font:500 26px/1 "Cormorant Garamond",serif;letter-spacing:.2em;color:var(--gold);display:flex;justify-content:center;align-items:center;gap:14px}
 .mono i{width:1px;height:30px;background:var(--gold)}
 .lead{margin:0 auto;max-width:20em;font:500 15px/1.75 "Cormorant Garamond",serif;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.dear{margin:-4px 0 10px;font-size:clamp(34px,9vw,44px);line-height:1.1;color:var(--gold);text-wrap:balance}
 .orn{display:block;margin:18px auto;width:170px;height:14px}
 .names{margin:6px 0 4px;font:400 clamp(52px,min(13vw,9.5svh),86px)/.95 "Pinyon Script",cursive;color:var(--deep);letter-spacing:0}
 .names span{display:block}
@@ -226,14 +230,15 @@ body.reveal .st{animation:rise 1.5s cubic-bezier(.2,.7,.2,1) both;animation-dela
   <div class="frame">
     <div class="crest" aria-hidden="true"><span class="cb"></span><span class="cf"></span></div>
     <p class="mono st" style="--i:0">A<i></i>L</p>
-    <p class="lead st" style="--i:1">Mit großer Freude laden wir euch zu unserer Hochzeit ein</p>
+    <p class="dear script st" id="dear" style="--i:.6" hidden></p>
+    <p class="lead st" style="--i:1">Mit großer Freude laden wir <span class="you">euch</span> zu unserer Hochzeit ein</p>
     <svg class="orn st" style="--i:2" viewBox="0 0 170 14" aria-hidden="true"><path d="M0 7H66M104 7H170" stroke="#a88452" stroke-width=".8"/><path d="M85 1C80 7 80 7 85 13C90 7 90 7 85 1ZM72 7C76 4 80 5 82 7C80 9 76 10 72 7ZM98 7C94 4 90 5 88 7C90 9 94 10 98 7Z" fill="#a88452"/></svg>
     <h1 class="names st" style="--i:3"><span>Anna</span><em>&amp;</em><span>Leonardo</span></h1>
     <p class="day st" style="--i:4">SAMSTAG</p>
     <p class="date st" style="--i:5">19<i></i>JUNI<i></i>2027</p>
     <svg class="orn st" style="--i:6" viewBox="0 0 170 14" aria-hidden="true"><path d="M0 7H66M104 7H170" stroke="#a88452" stroke-width=".8"/><path d="M85 1C80 7 80 7 85 13C90 7 90 7 85 1ZM72 7C76 4 80 5 82 7C80 9 76 10 72 7ZM98 7C94 4 90 5 88 7C90 9 94 10 98 7Z" fill="#a88452"/></svg>
     <p class="place st" style="--i:7"><b>Kirchliche Trauung <span class="nw">um 14:30 Uhr</span></b>Kirche St. Katharina<br>Trier-Kernscheid</p>
-    <p class="joy script st" style="--i:8">Wir freuen uns auf euch!</p>
+    <p class="joy script st" style="--i:8">Wir freuen uns auf <span class="you">euch</span>!</p>
   </div>
   <a class="down" href="#tag">MEHR ERFAHREN<svg width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 1l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
 </section>
@@ -248,8 +253,10 @@ body.reveal .st{animation:rise 1.5s cubic-bezier(.2,.7,.2,1) both;animation-dela
 .cd span{font-size:14px;letter-spacing:.12em;color:#d8dccb}
 </style>
 <section class="count" aria-label="Countdown">
-  <p>NOCH BIS ZUM GROSSEN TAG</p>
+  <h2 class="script" id="cdBig" hidden></h2>
+  <p id="cdText">NOCH BIS ZUM GROSSEN TAG</p>
   <div class="cd"><div><b id="cdD">194</b><span>Tage</span></div><div><b id="cdH">0</b><span>Stunden</span></div><div><b id="cdM">0</b><span>Minuten</span></div><div><b id="cdS">0</b><span>Sekunden</span></div></div>
+  <a class="btn" id="cdBtn" href="#fotos" hidden>Fotos hochladen</a>
 </section>
 
 <!-- ===== Tagesablauf ===== -->
@@ -474,13 +481,16 @@ textarea{min-height:90px;resize:vertical}
 
 <!-- ===== Abschluss ===== -->
 <style>
-footer{background:var(--paper);text-align:center;padding:64px 18px 90px}
-footer .script{font-size:clamp(40px,8vw,56px);color:var(--deep);margin:0;line-height:1.1;letter-spacing:0!important}
-footer p{margin:8px 0 0;letter-spacing:.2em;font:500 15px/1.4 "Cormorant Garamond",serif;color:var(--soft)}
+footer{position:relative;overflow:hidden;box-sizing:border-box;min-height:clamp(540px,96svh,820px);text-align:center;padding:clamp(48px,9svh,84px) 18px 0;background:linear-gradient(#262f33,#384343 22%,#67685a 42%,#ae8a67 58%,#e3ad78 70%,#2a3123 84%,#191f14)}
+#dusk{position:absolute;left:0;top:0;width:100%;height:100%}
+footer>*:not(#dusk){position:relative}
+footer .script{font-size:clamp(46px,9vw,68px);color:#fbf0d6;margin:0;line-height:1.1;letter-spacing:0!important;text-shadow:0 1px 14px rgba(24,28,22,.45)}
+footer p{margin:10px 0 0;letter-spacing:.2em;font:500 15px/1.4 "Cormorant Garamond",serif;color:#efe3c6;text-shadow:0 1px 8px rgba(24,28,22,.5)}
 .draft{display:none;position:fixed;left:12px;bottom:12px;z-index:40;max-width:calc(100% - 24px);background:#3e4433;color:#f3efe2;font:14px/1.35 "EB Garamond",serif;padding:8px 14px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 [data-draft] .draft{display:block}
 </style>
 <footer>
+  <canvas id="dusk" aria-hidden="true"></canvas>
   <div class="fdv" aria-hidden="true"></div>
   <p class="script">Anna &amp; Leonardo</p>
   <p>19 · 06 · 2027 · TRIER-KERNSCHEID</p>
@@ -508,8 +518,13 @@ body,body *{font-variant-numeric:lining-nums!important}
 .nw{white-space:nowrap}
 .cd b{display:block;min-width:1.2em;font-variant-numeric:lining-nums tabular-nums!important;font-feature-settings:"lnum" 1,"tnum" 1}
 .count p{text-wrap:balance}
+.count .script{font:400 clamp(44px,12vw,76px)/1.1 "Pinyon Script",cursive;color:#f6e6bf;letter-spacing:0;margin:6px 0 14px}
+.count.now{padding-block:54px}
+.count.now p{font:500 20px/1.45 "EB Garamond",serif;letter-spacing:0;max-width:30em;margin:0 auto 20px;color:#efe9d8}
+.count .btn{border-color:#e0c48c;color:#f6e6bf}
+.count [hidden]{display:none}
 .cd div{position:relative}
-.cd div+div::before{content:"";position:absolute;left:calc(clamp(14px,5.5vw,56px) / -2);top:18%;height:44%;width:1px;background:rgba(243,239,226,.25)}
+.cd div:not([hidden])~div::before{content:"";position:absolute;left:calc(clamp(14px,5.5vw,56px) / -2);top:18%;height:44%;width:1px;background:rgba(243,239,226,.25)}
 @media (max-width:420px){.cd b{font-size:36px}.cd span{font-size:12.5px;letter-spacing:.06em}}
 /* section ornament */
 .spr{display:block;line-height:0;margin-top:14px}
@@ -597,14 +612,16 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
 .fdv svg{width:100%;height:100%;display:block}
 .confetti{position:fixed;left:0;top:0;z-index:70;pointer-events:none;border-radius:80% 0 80% 0}
 /* footer */
-.fdv{display:flex;justify-content:center;align-items:flex-end;color:#6f5a36;height:58px;margin:0 auto 10px}
+.fdv{display:flex;justify-content:center;align-items:flex-end;color:#f3e4c0;height:58px;margin:0 auto 10px}
 .fdv span:first-child{width:52px;height:42px;margin-right:-8px}
 .fdv span:last-child{width:68px;height:54px}
 .fdv span{display:block;animation:hover 6s ease-in-out infinite}
 .fdv span:first-child{animation-delay:-2.5s}
-.js footer .script{clip-path:inset(-30% 110% -30% -10%);transition:clip-path 2.8s cubic-bezier(.6,.1,.3,1) .3s}
+.js footer .fdv{opacity:0;transition:opacity 1.8s ease 2.2s}
+.js footer.in .fdv{opacity:1}
+.js footer .script{clip-path:inset(-30% 110% -30% -10%);transition:clip-path 2.8s cubic-bezier(.6,.1,.3,1) 2.8s}
 .js footer.in .script{clip-path:inset(-30% -10% -30% -10%)}
-.js footer p:not(.script){opacity:0;transition:opacity 1.2s ease 2s}
+.js footer p:not(.script){opacity:0;transition:opacity 1.2s ease 4.6s}
 .js footer.in p:not(.script){opacity:1}
 @media (prefers-reduced-motion:reduce){.drift,.spark,.card .bd,.card .note{display:none}.spr svg{transform:none;opacity:1}.js footer .script{clip-path:none}.js footer p{opacity:1}.it svg.draw *{stroke-dashoffset:0}}
 </style>
@@ -863,6 +880,46 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
 
   const gate = document.getElementById('gate');
 
+  // A personal link ends in the greeting: …/hochzeit/#Liebe-Noelia (a real hyphen is written --).
+  // The part after # stays in the guest's browser and is never sent to the server.
+  const greeting = (() => {
+    const read = h => { try { return decodeURIComponent(h.replace(/^#/, '')).replace(/--/g, '\u0001').replace(/-/g, ' ').replace(/\u0001/g, '-').replace(/\s+/g, ' ').trim(); } catch (e) { return ''; } };
+    const ok = t => t.length <= 60 && /^(Liebe|Lieber|Liebes|Ihr Lieben|Hallo|Querida|Querido|Queridos|Oi|Olá)(?=[ ,]|$)/.test(t) && /^[\p{L}\p{M} .,&'’+-]+$/u.test(t);
+    let t = read(location.hash);
+    try { if (ok(t)) sessionStorage.setItem('hochzeit-anrede', t); else t = sessionStorage.getItem('hochzeit-anrede') || ''; } catch (e) {}
+    return ok(t) ? t : '';
+  })();
+  if (greeting) {
+    const several = /( und | & |,| e |mit Begleitung|Familie|Lieben|Queridos)/.test(greeting);
+    const whom = document.getElementById('forWhom'), dear = document.getElementById('dear');
+    whom.textContent = greeting; dear.textContent = greeting + ',';
+    whom.hidden = dear.hidden = false;
+    if (!several) document.querySelectorAll('.you').forEach(el => { el.textContent = 'dich'; });
+  }
+
+  // Small painters shared by the opening and the closing scene
+  const cv = (w, h) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; };
+  const trees = (x, y, from, to, n, col, size) => {
+    x.fillStyle = col;
+    for (let i = 0; i < n; i++) {
+      const px = from + (to - from) * (i + rnd() * .8) / n, wide = size * (.8 + rnd() * 2.6), tall = size * (.8 + rnd() * .7), m = Math.round(5 + wide / size * 4);
+      for (let j = 0; j < m; j++) {
+        const u = (rnd() + rnd()) - 1, qx = px + u * wide, q = tall * (.32 + rnd() * .3), top = tall * (1 - .7 * u * u) * (.55 + rnd() * .6);
+        x.beginPath(); x.ellipse(qx, y(qx) - top + q * .4, q * (.8 + rnd() * .3), q, 0, 0, 7); x.fill();
+        x.fillRect(qx - q * .75, y(qx) - top + q * .3, q * 1.5, top - q * .3 + 2);
+      }
+    }
+  };
+  const church = (x, px, py, u, col) => {
+    x.save(); x.translate(px, py); x.scale(u, u); x.fillStyle = col;
+    x.beginPath(); x.moveTo(-26, 4); x.lineTo(-26, -13); x.lineTo(-9, -25); x.lineTo(8, -13); x.lineTo(8, 4); x.fill();
+    x.beginPath(); x.rect(7, -36, 11, 40); x.fill();
+    x.beginPath(); x.moveTo(5, -35); x.lineTo(12.5, -60); x.lineTo(20, -35); x.fill();
+    x.strokeStyle = col; x.lineWidth = 1.3; x.beginPath(); x.moveTo(12.5, -59); x.lineTo(12.5, -69); x.moveTo(9.3, -65.5); x.lineTo(15.7, -65.5); x.stroke();
+    x.restore();
+  };
+  const glowOf = (r, stops) => { const c = cv(r * 2, r * 2), x = c.getContext('2d'), f = x.createRadialGradient(r, r, 0, r, r, r); stops.forEach(([o, k]) => f.addColorStop(o, k)); x.fillStyle = f; x.fillRect(0, 0, r * 2, r * 2); return c; };
+
   // The opening as one film shot. Everything is a function of the time since the tap:
   // doors swing back into the light, wind crosses behind them from the left, the camera moves through.
   function cinema({ t0, camera, Z_A }) {
@@ -877,7 +934,6 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
     [world, shafts, film].forEach(el => { el.style.display = 'block'; });
     seed = 97;
 
-    const cv = (w, h) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; };
     let K = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.1e6 / (W * H)));
     world.width = Math.round(W * K); world.height = Math.round(H * K);
     const g = world.getContext('2d');
@@ -898,25 +954,6 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
       x.strokeStyle = 'rgba(255,240,200,.55)'; x.lineWidth = 1.2; x.stroke();
       return { c, depth, w, h, y0: base - HEAD };
     };
-    const trees = (x, y, from, to, n, col, size) => {
-      x.fillStyle = col;
-      for (let i = 0; i < n; i++) {
-        const px = from + (to - from) * (i + rnd() * .8) / n, wide = size * (.8 + rnd() * 2.6), tall = size * (.8 + rnd() * .7), m = Math.round(5 + wide / size * 4);
-        for (let j = 0; j < m; j++) {
-          const u = (rnd() + rnd()) - 1, qx = px + u * wide, q = tall * (.32 + rnd() * .3), top = tall * (1 - .7 * u * u) * (.55 + rnd() * .6);
-          x.beginPath(); x.ellipse(qx, y(qx) - top + q * .4, q * (.8 + rnd() * .3), q, 0, 0, 7); x.fill();
-          x.fillRect(qx - q * .75, y(qx) - top + q * .3, q * 1.5, top - q * .3 + 2);
-        }
-      }
-    };
-    const church = (x, px, py, u, col) => {
-      x.save(); x.translate(px, py); x.scale(u, u); x.fillStyle = col;
-      x.beginPath(); x.moveTo(-26, 4); x.lineTo(-26, -13); x.lineTo(-9, -25); x.lineTo(8, -13); x.lineTo(8, 4); x.fill();
-      x.beginPath(); x.rect(7, -36, 11, 40); x.fill();
-      x.beginPath(); x.moveTo(5, -35); x.lineTo(12.5, -60); x.lineTo(20, -35); x.fill();
-      x.strokeStyle = col; x.lineWidth = 1.3; x.beginPath(); x.moveTo(12.5, -59); x.lineTo(12.5, -69); x.moveTo(9.3, -65.5); x.lineTo(15.7, -65.5); x.stroke();
-      x.restore();
-    };
     const hills = [
       hill(.10, .575 * H, [[.018, .34, 1.2], [.008, .13, .4]], '#e3d6b1', '#f3e9cd'),
       hill(.20, .635 * H, [[.022, .27, 2.6], [.007, .1, 1.9]], '#cdc79f', '#eadfbd', (x, y) => trees(x, y, at0(.2) - .4 * W, at0(.2) + 1.5 * W, 12, '#cac49b', 7 * U)),
@@ -931,7 +968,6 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
     const sky = cv(8, H * K), sx = sky.getContext('2d'), sg = sx.createLinearGradient(0, 0, 0, H * K);
     [[0, '#a9b09a'], [.16, '#c3bf9f'], [.32, '#e6d2a6'], [.47, '#f9e6bb'], [.6, '#fdefc9'], [1, '#e9dcb4']].forEach(([o, c]) => sg.addColorStop(o, c));
     sx.fillStyle = sg; sx.fillRect(0, 0, 8, H * K);
-    const glowOf = (r, stops) => { const c = cv(r * 2, r * 2), x = c.getContext('2d'), f = x.createRadialGradient(r, r, 0, r, r, r); stops.forEach(([o, k]) => f.addColorStop(o, k)); x.fillStyle = f; x.fillRect(0, 0, r * 2, r * 2); return c; };
     const sun = glowOf(256, [[0, 'rgba(255,255,252,1)'], [.055, 'rgba(255,254,246,1)'], [.085, 'rgba(255,250,230,.86)'], [.15, 'rgba(255,245,214,.62)'], [.34, 'rgba(255,236,186,.34)'], [1, 'rgba(255,234,184,0)']]);
     const mist = glowOf(128, [[0, 'rgba(255,248,226,.8)'], [.5, 'rgba(255,246,222,.32)'], [1, 'rgba(255,246,222,0)']]);
 
@@ -1143,6 +1179,117 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
     requestAnimationFrame(roll);
   }
 
+  // Closing shot: the valley from the opening at nightfall. The sun sets once when it scrolls into view,
+  // then the lights at the Bürgerhaus come on one after another.
+  function nightfall() {
+    const foot = document.querySelector('footer'), canvas = document.getElementById('dusk'), g = canvas.getContext('2d');
+    const DAY = { sky: [[0, '#c9c6a8'], [.3, '#ecd9ac'], [.58, '#fbe9c0'], [1, '#f3e3ba']], hills: ['#d9c99c', '#c3ba8b', '#979a69', '#6f774c'], low: ['#eadcb2', '#d8cd9f', '#b7b582', '#8f9462'], wood: '#a9a678', dark: '#7c7a52', wall: '#e9dfc4', roof: '#646c46', line: 'rgba(255,238,196,.5)' };
+    const NIGHT = { sky: [[0, '#262f33'], [.22, '#384343'], [.42, '#67685a'], [.58, '#ae8a67'], [.69, '#e3ad78'], [.78, '#f0c590'], [1, '#c99a6c']], hills: ['#a5866a', '#74705a', '#474c39', '#2a3123'], low: ['#8f7a62', '#5d5e4b', '#353c2c', '#191f14'], wood: '#4f523f', dark: '#33382b', wall: '#4a4a3a', roof: '#20261a', line: 'rgba(255,196,130,.28)' };
+    const warm = glowOf(64, [[0, 'rgba(255,236,186,1)'], [.12, 'rgba(255,214,136,.85)'], [.4, 'rgba(255,186,92,.26)'], [1, 'rgba(255,176,80,0)']]);
+    const haze = glowOf(128, [[0, 'rgba(255,240,208,.7)'], [.5, 'rgba(255,236,200,.28)'], [1, 'rgba(255,236,200,0)']]);
+    const disc = glowOf(200, [[0, 'rgba(255,252,238,1)'], [.08, 'rgba(255,248,226,1)'], [.12, 'rgba(255,232,186,.75)'], [.35, 'rgba(255,205,140,.32)'], [1, 'rgba(255,196,130,0)']]);
+    let W = 0, H, K, U, sky, land, bulbs, panes, blades, stars, flies, start = 0, visible = false, last = 0;
+
+    const build = () => {
+      W = foot.clientWidth; H = foot.clientHeight;
+      K = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.1e6 / (W * H)));
+      U = clamp(Math.min(W / 393, H / 560), .8, 1.5);
+      canvas.width = Math.round(W * K); canvas.height = Math.round(H * K);
+      const L = Math.max(W, 520), wave = (...w) => px => w.reduce((a, [amp, len, ph]) => a + amp * H * Math.sin(px / (len * L) + ph), 0);
+      const ridges = [[.655, wave([.016, .33, 1.1], [.006, .12, .4])], [.70, wave([.018, .26, 2.8], [.006, .1, 1.9])], [.755, wave([.02, .3, 4.4], [.004, .09, 0])], [.845, wave([.014, .34, .4], [.004, .1, 2.2])]].map(([b, f]) => px => b * H + f(px));
+      const hx = W * (W < 700 ? .37 : .30), hs = .92 * U, gy = ridges[3](hx) + 3, at = (x, y) => [hx + (x - 160) * hs, gy + (y - 148) * hs];
+      const paint = pal => {
+        const s = cv(W * K, H * K), a = s.getContext('2d'); a.scale(K, K); seed = 311;
+        const f = a.createLinearGradient(0, 0, 0, H); pal.sky.forEach(([o, c]) => f.addColorStop(o, c)); a.fillStyle = f; a.fillRect(0, 0, W, H);
+        for (let i = 0; i < 26; i++) { const w = W * (.25 + rnd() * .5) + 120, y = H * (.36 + rnd() * .27); a.globalAlpha = (pal === NIGHT ? .16 : .3) * (.4 + rnd() * .6); a.drawImage(haze, rnd() * W * 1.2 - w * .6, y, w, H * (.018 + rnd() * .03)); }
+        const l = cv(W * K, H * K), x = l.getContext('2d'); x.scale(K, K); seed = 53;
+        ridges.forEach((y, i) => {
+          if (i === 1) trees(x, y, -20, W + 20, Math.round(W / 60), pal.hills[1], 6 * U);
+          if (i === 2) { const px = W * (W < 700 ? .80 : .74); trees(x, y, -20, px - 36 * U, Math.round(W / 85), pal.wood, 8 * U); trees(x, y, px + 34 * U, W + 40, Math.max(2, Math.round(W / 260)), pal.wood, 8 * U); church(x, px, y(px) + 3, .8 * U, pal.dark); }
+          const h = x.createLinearGradient(0, y(0) - .03 * H, 0, y(0) + .16 * H); h.addColorStop(0, pal.hills[i]); h.addColorStop(1, pal.low[i]);
+          x.beginPath(); x.moveTo(-5, H + 5); for (let px = -5; px <= W + 5; px += 4) x.lineTo(px, y(px)); x.lineTo(W + 5, H + 5); x.closePath();
+          x.fillStyle = h; x.fill(); x.strokeStyle = pal.line; x.lineWidth = 1; x.stroke();
+          if (i < 3) for (let j = 0; j < 4; j++) { x.globalAlpha = pal === NIGHT ? .13 : .4; x.drawImage(haze, rnd() * W - W * .4, y(W * .5) + H * .02, W * .9, H * .07); x.globalAlpha = 1; }
+        });
+        // Bürgerhaus with its light poles
+        x.save(); x.translate(hx - 160 * hs, gy - 148 * hs); x.scale(hs, hs);
+        x.strokeStyle = pal.dark; x.lineWidth = 2.2; x.lineCap = 'round'; x.beginPath(); x.moveTo(30, 152); x.lineTo(30, 49); x.moveTo(290, 152); x.lineTo(290, 49); x.stroke();
+        x.fillStyle = pal.wall; x.fillRect(100, 104, 120, 48);
+        x.fillStyle = pal.dark; x.globalAlpha = .55; x.fillRect(113.5, 114.5, 15, 15); x.fillRect(191.5, 114.5, 15, 15); x.fillRect(152.5, 120.5, 15, 31.5); x.globalAlpha = 1;
+        x.fillStyle = pal.roof; x.beginPath(); x.moveTo(90, 106); x.lineTo(116, 84); x.lineTo(204, 84); x.lineTo(230, 106); x.fill();
+        x.strokeStyle = pal.dark; x.lineWidth = 1.1; x.beginPath(); x.moveTo(30, 50); x.quadraticCurveTo(160, 86, 290, 50); x.stroke();
+        x.restore();
+        // the two of them, looking out over the valley
+        const cx = W * (W < 700 ? .83 : .60), cy = ridges[3](cx) + 2;
+        x.save(); x.translate(cx, cy); x.scale(.86 * U, .86 * U); x.fillStyle = pal === NIGHT ? '#12160e' : '#545a3a';
+        x.beginPath(); x.arc(-6, -36.5, 3.1, 0, 7); x.fill();
+        x.beginPath(); x.moveTo(-7.4, -33.4); x.quadraticCurveTo(-10.8, -32.4, -10.6, -28); x.lineTo(-9.8, -16); x.lineTo(-9.6, 0); x.lineTo(-6.6, 0); x.lineTo(-6.1, -13); x.lineTo(-5.5, 0); x.lineTo(-2.5, 0); x.lineTo(-2.3, -16); x.lineTo(-1.6, -28); x.quadraticCurveTo(-1.4, -32.4, -4.6, -33.4); x.fill();
+        x.beginPath(); x.arc(5.2, -33.4, 2.9, 0, 7); x.arc(6.6, -35.6, 1.7, 0, 7); x.fill();
+        x.beginPath(); x.moveTo(3.4, -30.4); x.quadraticCurveTo(2.2, -26, 3.5, -20.5); x.quadraticCurveTo(.6, -9, -1.2, 0); x.lineTo(17.5, 0); x.quadraticCurveTo(9.6, -9, 7.2, -20.5); x.quadraticCurveTo(8.4, -26, 7.2, -30.4); x.fill();
+        x.strokeStyle = x.fillStyle; x.lineWidth = 1.5; x.beginPath(); x.moveTo(-2, -28); x.quadraticCurveTo(.4, -20, 1, -18.4); x.quadraticCurveTo(2.4, -22, 3.4, -28); x.stroke();
+        x.restore();
+        return [s, l];
+      };
+      const d = paint(DAY), n = paint(NIGHT); sky = [d[0], n[0]]; land = [d[1], n[1]];
+      seed = 19;
+      bulbs = Array.from({ length: 11 }, (_, i) => { const t = (i + 1) / 12, u = 1 - t; return [...at(30 * u * u + 320 * u * t + 290 * t * t, 50 * u * u + 172 * u * t + 50 * t * t + 5), .52 + i * .028, rnd() * 6.3]; });
+      const px = W * (W < 700 ? .80 : .74);
+      panes = [[121, 122, 15, 15, .56], [199, 122, 15, 15, .6], [160, 136.2, 15, 31.5, .5]].map(([a, b, w, h, on]) => [...at(a, b), w * hs, h * hs, on]);
+      panes.push([px + 10 * U, ridges[2](px) + 3 - 27 * U, 2.6 * U, 5 * U, .7]);
+      blades = Array.from({ length: Math.min(300, Math.round(W / 3.4)) }, () => [rnd() * (W + 40) - 20, H * (.03 + rnd() * rnd() * .09), 1 + rnd() * 1.6, rnd() * 6.3, (rnd() - .35) * .5]);
+      const free = [...foot.querySelectorAll('.fdv,p')].map(e => [e.offsetTop - 6, e.offsetTop + e.offsetHeight + 6]), half = Math.min(W * .47, 300);
+      stars = Array.from({ length: Math.round(clamp(W / 9, 40, 120)) }, () => [rnd() * W, Math.pow(rnd(), 1.4) * H * .5, .4 + rnd() * .9, rnd() * 6.3, .6 + rnd() * 1.6]).filter(([x, y]) => Math.abs(x - W / 2) > half || !free.some(([a, b]) => y > a && y < b));
+      flies = Array.from({ length: W < 700 ? 13 : 24 }, () => [rnd() * W, H * (.8 + rnd() * .17), rnd() * 6.3, .25 + rnd() * .5, 14 + rnd() * 34]);
+    };
+
+    const draw = now => {
+      const p = reduce ? 1 : start ? smooth(0, 5600, now - start) : 0, t = now / 1000, night = smooth(.55, 1, p);
+      g.setTransform(K, 0, 0, K, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      g.drawImage(sky[0], 0, 0, W, H); g.globalAlpha = p; g.drawImage(sky[1], 0, 0, W, H);
+      if (night > 0) {
+        g.fillStyle = '#fff4d8';
+        stars.forEach(([x, y, r, ph, v]) => { g.globalAlpha = night * (1 - y / (H * .56)) * (.55 + .45 * Math.sin(t * v + ph)); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); });
+        // now and then a shooting star
+        const k = (t % 9) / .9, seedy = Math.floor(t / 9);
+        if (p === 1 && k < 1 && !reduce) { const sx = W * (.12 + (seedy * .37) % .6), sy = H * (.05 + (seedy * .23) % .1), dx = W * .22 + 60, len = .28; const x1 = sx + dx * k, y1 = sy + dx * .3 * k, q = Math.max(0, k - len), f = g.createLinearGradient(sx + dx * q, sy + dx * .3 * q, x1, y1); f.addColorStop(0, 'rgba(255,246,222,0)'); f.addColorStop(1, 'rgba(255,250,235,.95)'); g.globalAlpha = Math.sin(k * Math.PI); g.strokeStyle = f; g.lineWidth = 1.5; g.beginPath(); g.moveTo(sx + dx * q, sy + dx * .3 * q); g.lineTo(x1, y1); g.stroke(); }
+      }
+      const R = Math.max(W * .55, H * .5), sx = W * .56, sy = H * lerp(.50, .78, p);
+      g.globalAlpha = 1 - .55 * night; g.drawImage(disc, sx - R, sy - R, R * 2, R * 2);
+      g.globalAlpha = 1; g.drawImage(land[0], 0, 0, W, H); g.globalAlpha = p; g.drawImage(land[1], 0, 0, W, H);
+
+      // windows, then the string of lights, each with its own glow
+      const on = at => smooth(at, at + .05, p) * (p < at + .05 ? .5 + .5 * Math.sin(now / 24) : 1);
+      panes.forEach(([x, y, w, h, at], i) => {
+        const a = on(at); if (a <= 0) return;
+        const fl = .9 + .1 * Math.sin(t * (1.3 + i * .37) + i);
+        g.globalCompositeOperation = 'source-over'; g.globalAlpha = a; g.fillStyle = '#ffd98c'; g.fillRect(x - w / 2, y - h / 2, w, h);
+        if (w > 8) { g.fillStyle = 'rgba(70,58,34,.75)'; if (i < 2) { g.fillRect(x - .6, y - h / 2, 1.2, h); g.fillRect(x - w / 2, y - .6, w, 1.2); } }
+        g.globalCompositeOperation = 'lighter'; g.globalAlpha = a * .55 * fl; const r = Math.max(w, h) * 2.3; g.drawImage(warm, x - r, y - r, r * 2, r * 2);
+      });
+      g.globalCompositeOperation = 'lighter';
+      const lit = smooth(.52, .9, p); if (lit > 0) { const b = bulbs[5], r = 150 * U; g.globalAlpha = lit * .34; g.drawImage(warm, b[0] - r * 1.25, b[1] + 62 * U - r * .32, r * 2.5, r * .8); }
+      bulbs.forEach(([x, y, at, ph]) => { const a = on(at); if (a <= 0) return; const tw = .82 + .18 * Math.sin(t * 1.7 + ph), r = 17 * U; g.globalAlpha = a * .8 * tw; g.drawImage(warm, x - r, y - r, r * 2, r * 2); g.globalAlpha = a; g.fillStyle = '#fff1cb'; g.beginPath(); g.arc(x, y, 2.3 * U, 0, 7); g.fill(); });
+      if (night > 0) flies.forEach(([x, y, ph, v, r]) => { const a = Math.max(0, Math.sin(t * v * 2.2 + ph * 3)), fx = x + Math.sin(t * v + ph) * r, fy = y + Math.sin(t * v * 1.6 + ph * 2) * r * .4; g.globalAlpha = night * a * .9; g.drawImage(warm, fx - 7, fy - 7, 14, 14); });
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+
+      g.strokeStyle = `rgb(${[[93, 22], [101, 27], [64, 17]].map(([a, b]) => Math.round(lerp(a, b, p)))})`; g.lineCap = 'round';
+      blades.forEach(([x, h, w, ph, lean]) => { const b = lean + .13 * Math.sin(t * .8 + x / W * 4) + .05 * Math.sin(t * 2.1 + ph); g.lineWidth = w; g.beginPath(); g.moveTo(x, H + 4); g.quadraticCurveTo(x + h * b * .3, H - h * .6, x + h * b, H - h); g.stroke(); });
+    };
+    const loop = now => {
+      if (!visible) return;
+      requestAnimationFrame(loop);
+      if (now - last < (start && now - start < 6000 ? 0 : 32)) return;
+      last = now; draw(now);
+    };
+    const wake = () => { if (!W) build(); if (reduce) { draw(performance.now()); return; } if (!visible) { visible = true; requestAnimationFrame(loop); } };
+    if (!('IntersectionObserver' in window)) { start = 1; build(); draw(1e5); foot.classList.add('in'); return; }
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) wake(); else visible = false; }), { rootMargin: '300px' }).observe(foot);
+    const begin = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { start = performance.now(); foot.classList.add('in'); begin.disconnect(); } }), { threshold: .45 });
+    begin.observe(foot);
+    let again = 0;
+    addEventListener('resize', () => { clearTimeout(again); again = setTimeout(() => { if (W && (foot.clientWidth !== W || Math.abs(foot.clientHeight - H) > 120)) { build(); draw(performance.now()); } }, 200); });
+  }
+
   const root = document.documentElement;
   const skip = document.getElementById('skip');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1237,10 +1384,32 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
     rv.forEach(el => revealObs.observe(el));
   } else rv.forEach(el => el.classList.add('in'));
 
-  // Countdown to the ceremony (local time)
-  const target = new Date(2027, 5, 19, 14, 30, 0);
+  // Fixed moments in German time, so guests abroad see the same.
+  // The thank-you waits until 6 in the morning, because at midnight everyone is still dancing.
+  const target = Date.UTC(2027, 5, 19, 12, 30), dayStart = Date.UTC(2027, 5, 18, 22), dayAfter = Date.UTC(2027, 5, 20, 4);
+  // ?vorschau=tag, ?vorschau=abend and ?vorschau=danach show how the page will look then
+  const asOf = { tag: Date.UTC(2027, 5, 19, 7), abend: Date.UTC(2027, 5, 19, 18), danach: Date.UTC(2027, 5, 20, 10) }[(/[?&]vorschau=(\w+)/.exec(location.search) || [])[1]];
+  const shift = asOf ? asOf - Date.now() : 0, clock = () => Date.now() + shift;
+  let phase = '';
+  const setPhase = now => {
+    const next = now < dayStart ? 'vorher' : now < target ? 'tag' : now < dayAfter ? 'fest' : 'danach';
+    if (next === phase) return;
+    phase = next;
+    if (phase === 'vorher') return;
+    const el = id => document.getElementById(id), box = document.querySelector('.count');
+    box.classList.add('now');
+    el('cdBig').hidden = false;
+    el('cdBig').textContent = phase === 'danach' ? 'Danke, dass ihr da wart!' : 'Heute ist es so weit!';
+    el('cdText').textContent = { tag: 'Um 14:30 Uhr geben wir uns in der Kirche St. Katharina das Jawort.', fest: 'Wir feiern im Bürgerhaus Kernscheid. Macht viele Fotos und ladet sie gern gleich hoch.', danach: 'Ihr habt noch Fotos oder Videos von unserem Tag? Ladet sie gern in unser Album hoch.' }[phase];
+    el('cdD').parentElement.hidden = true;
+    box.querySelector('.cd').hidden = phase !== 'tag';
+    const album = (document.getElementById('fotos').dataset.album || '').trim(), btn = el('cdBtn');
+    btn.hidden = phase === 'tag'; if (/^https:\/\//.test(album)) btn.href = album;
+    el('zusage').hidden = true;
+  };
   const tick = () => {
-    let ms = Math.max(0, target - new Date());
+    setPhase(clock());
+    let ms = Math.max(0, target - clock());
     const d = Math.floor(ms / 864e5); ms -= d * 864e5;
     const h = Math.floor(ms / 36e5); ms -= h * 36e5;
     const m = Math.floor(ms / 6e4);
@@ -1373,7 +1542,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
     // Doves above the thank-you note and the closing names
     const pair = () => `<span>${dove(false)}</span><span>${dove(true)}</span>`;
     const fdv = document.querySelector('.fdv'); if (fdv) fdv.innerHTML = pair();
-    seen([document.querySelector('footer')], f => f.classList.add('in'), .4);
+    if (reduce) document.querySelector('footer').classList.add('in');
+    nightfall();
 
     if (!reduce) {
       // A few gold sparks around the card
