@@ -403,7 +403,8 @@ body.reveal .st{animation:rise 1.5s cubic-bezier(.2,.7,.2,1) both;animation-dela
       <a class="btn solid" id="albumBtn" href="#fotos" aria-disabled="true">Link zum Album folgt</a>
     </div>
     <div class="qrcard rv">
-      <div class="qr empty" id="qr">QR-Code folgt</div>
+      <!-- QR code for the link in data-album; if that link changes, this drawing has to be made anew -->
+      <div class="qr" id="qr"><svg viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR-Code zum Fotoalbum"><rect width="100%" height="100%" fill="#fff"/><path d="M2 2h7v1h-7zM17 2h2v1h-2zM21 2h1v1h-1zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM13 3h1v1h-1zM16 3h4v1h-4zM22 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM12 5h3v1h-3zM16 5h3v1h-3zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h2v1h-2zM16 6h2v1h-2zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h2v1h-2zM13 7h1v1h-1zM15 7h4v1h-4zM20 7h3v1h-3zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM11 9h4v1h-4zM17 9h1v1h-1zM19 9h3v1h-3zM2 10h1v1h-1zM5 10h1v1h-1zM7 10h2v1h-2zM10 10h2v1h-2zM13 10h2v1h-2zM16 10h3v1h-3zM22 10h2v1h-2zM25 10h1v1h-1zM3 11h4v1h-4zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h2v1h-2zM22 11h4v1h-4zM27 11h1v1h-1zM30 11h1v1h-1zM3 12h3v1h-3zM7 12h4v1h-4zM13 12h4v1h-4zM18 12h1v1h-1zM21 12h1v1h-1zM23 12h7v1h-7zM4 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM20 13h2v1h-2zM23 13h2v1h-2zM28 13h2v1h-2zM2 14h1v1h-1zM5 14h2v1h-2zM8 14h2v1h-2zM11 14h2v1h-2zM14 14h1v1h-1zM16 14h1v1h-1zM18 14h2v1h-2zM22 14h3v1h-3zM27 14h1v1h-1zM29 14h2v1h-2zM4 15h1v1h-1zM14 15h2v1h-2zM17 15h1v1h-1zM19 15h5v1h-5zM3 16h2v1h-2zM7 16h2v1h-2zM11 16h2v1h-2zM14 16h3v1h-3zM20 16h1v1h-1zM23 16h1v1h-1zM27 16h4v1h-4zM2 17h6v1h-6zM10 17h1v1h-1zM12 17h3v1h-3zM19 17h6v1h-6zM27 17h1v1h-1zM29 17h1v1h-1zM3 18h2v1h-2zM8 18h2v1h-2zM15 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM22 18h2v1h-2zM29 18h1v1h-1zM3 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h6v1h-6zM18 19h1v1h-1zM20 19h1v1h-1zM24 19h2v1h-2zM27 19h1v1h-1zM30 19h1v1h-1zM2 20h1v1h-1zM5 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM25 20h2v1h-2zM29 20h2v1h-2zM5 21h1v1h-1zM10 21h2v1h-2zM16 21h4v1h-4zM23 21h1v1h-1zM29 21h2v1h-2zM2 22h1v1h-1zM5 22h1v1h-1zM7 22h2v1h-2zM12 22h3v1h-3zM20 22h7v1h-7zM28 22h1v1h-1zM10 23h3v1h-3zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM21 23h2v1h-2zM26 23h1v1h-1zM28 23h3v1h-3zM2 24h7v1h-7zM12 24h1v1h-1zM14 24h1v1h-1zM18 24h2v1h-2zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM29 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h4v1h-4zM16 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM26 25h3v1h-3zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM12 26h1v1h-1zM18 26h3v1h-3zM22 26h5v1h-5zM29 26h2v1h-2zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM10 27h3v1h-3zM14 27h1v1h-1zM17 27h1v1h-1zM20 27h1v1h-1zM22 27h8v1h-8zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM11 28h3v1h-3zM15 28h2v1h-2zM19 28h3v1h-3zM26 28h3v1h-3zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM12 29h1v1h-1zM16 29h1v1h-1zM19 29h1v1h-1zM21 29h2v1h-2zM24 29h1v1h-1zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h3v1h-3zM22 30h4v1h-4zM27 30h1v1h-1zM29 30h1v1h-1z" fill="#2f3526"/></svg></div>
       <p>Scannen &amp; hochladen</p>
     </div>
   </div>
@@ -486,8 +487,6 @@ footer{position:relative;overflow:hidden;box-sizing:border-box;min-height:clamp(
 footer>*:not(#dusk){position:relative}
 footer .script{font-size:clamp(46px,9vw,68px);color:#fbf0d6;margin:0;line-height:1.1;letter-spacing:0!important;text-shadow:0 1px 14px rgba(24,28,22,.45)}
 footer p{margin:10px 0 0;letter-spacing:.2em;font:500 15px/1.4 "Cormorant Garamond",serif;color:#efe3c6;text-shadow:0 1px 8px rgba(24,28,22,.5)}
-.draft{display:none;position:fixed;left:12px;bottom:12px;z-index:40;max-width:calc(100% - 24px);background:#3e4433;color:#f3efe2;font:14px/1.35 "EB Garamond",serif;padding:8px 14px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-[data-draft] .draft{display:block}
 </style>
 <footer>
   <canvas id="dusk" aria-hidden="true"></canvas>
@@ -499,6 +498,8 @@ footer p{margin:10px 0 0;letter-spacing:.2em;font:500 15px/1.4 "Cormorant Garamo
 /* ===== Lebendig: ambient motion and finer details ===== */
 .drift{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
 .drift i{position:absolute;top:-30px;left:var(--x);width:var(--s);height:calc(var(--s) * .72);border-radius:80% 0 80% 0;background:var(--c);opacity:0;animation:fall var(--t) linear var(--d) infinite;will-change:transform,opacity}
+/* set by script while a section is out of view */
+.rest,.rest *,.rest::before,.rest::after,.rest *::before,.rest *::after{animation-play-state:paused!important}
 @keyframes fall{0%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}10%{opacity:var(--o)}50%{transform:translate3d(var(--sw),55vh,0) rotate(190deg)}90%{opacity:var(--o)}100%{opacity:0;transform:translate3d(calc(var(--sw) * -.5),112vh,0) rotate(380deg)}}
 body.bloom .cn{animation:sway 9s ease-in-out infinite}
 body.bloom .cn.cbr{animation-duration:11s;animation-delay:-4s}
@@ -516,7 +517,7 @@ body.landed .crest .cb{animation:hover 6.5s ease-in-out -2s infinite}
 body,body *{font-variant-numeric:lining-nums!important}
 .place b{text-wrap:balance}
 .nw{white-space:nowrap}
-.cd b{display:block;min-width:1.2em;font-variant-numeric:lining-nums tabular-nums!important;font-feature-settings:"lnum" 1,"tnum" 1}
+.cd b{display:block;position:relative;min-width:1.2em;font-variant-numeric:lining-nums tabular-nums!important;font-feature-settings:"lnum" 1,"tnum" 1}
 .count p{text-wrap:balance}
 .count .script{font:400 clamp(44px,12vw,76px)/1.1 "Pinyon Script",cursive;color:#f6e6bf;letter-spacing:0;margin:6px 0 14px}
 .count.now{padding-block:54px}
@@ -625,8 +626,6 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
 .js footer.in p:not(.script){opacity:1}
 @media (prefers-reduced-motion:reduce){.drift,.spark,.card .bd,.card .note{display:none}.spr svg{transform:none;opacity:1}.js footer .script{clip-path:none}.js footer p{opacity:1}.it svg.draw *{stroke-dashoffset:0}}
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<div class="draft" role="note">Entwurf: Uhrzeiten nach der Trauung und Rückmeldefrist sind vorläufig</div>
 
 <script>
 {
@@ -1170,7 +1169,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
           flare.style.opacity = fl.toFixed(3); flare.style.transform = `scaleX(${(.3 + .7 * smooth(UNLATCH - 60, UNLATCH + 700, ms)).toFixed(3)})`;
           paintShafts(ms, xl, xr, seen);
           shafts.style.opacity = (smooth(950, UNLATCH + 500, ms) * (1 - .35 * smooth(SWING + 1500, SWING + 2400, ms)) * (1 - smooth(SWING + 2900, SWING + 5000, ms))).toFixed(3);
-          if (ms > SWING + 5300) { gateGone = true; gate.remove(); shafts.remove(); }
+          if (ms > SWING + 5300) { gateGone = true; gate.remove(); gate.replaceChildren(); shafts.remove(); }
         }
       }
       if (ms > Z_A + 1800) { world.remove(); film.remove(); return; }
@@ -1188,7 +1187,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
     const warm = glowOf(64, [[0, 'rgba(255,236,186,1)'], [.12, 'rgba(255,214,136,.85)'], [.4, 'rgba(255,186,92,.26)'], [1, 'rgba(255,176,80,0)']]);
     const haze = glowOf(128, [[0, 'rgba(255,240,208,.7)'], [.5, 'rgba(255,236,200,.28)'], [1, 'rgba(255,236,200,0)']]);
     const disc = glowOf(200, [[0, 'rgba(255,252,238,1)'], [.08, 'rgba(255,248,226,1)'], [.12, 'rgba(255,232,186,.75)'], [.35, 'rgba(255,205,140,.32)'], [1, 'rgba(255,196,130,0)']]);
-    let W = 0, H, K, U, sky, land, bulbs, panes, blades, stars, flies, start = 0, visible = false, last = 0;
+    let W = 0, H, K, U, sky, land, still, bulbs, panes, blades, stars, flies, start = 0, visible = false, last = 0;
 
     const build = () => {
       W = foot.clientWidth; H = foot.clientHeight;
@@ -1230,7 +1229,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
         x.restore();
         return [s, l];
       };
-      const d = paint(DAY), n = paint(NIGHT); sky = [d[0], n[0]]; land = [d[1], n[1]];
+      const d = paint(DAY), n = paint(NIGHT); sky = [d[0], n[0]]; land = [d[1], n[1]]; still = null;
       seed = 19;
       bulbs = Array.from({ length: 11 }, (_, i) => { const t = (i + 1) / 12, u = 1 - t; return [...at(30 * u * u + 320 * u * t + 290 * t * t, 50 * u * u + 172 * u * t + 50 * t * t + 5), .52 + i * .028, rnd() * 6.3]; });
       const px = W * (W < 700 ? .80 : .74);
@@ -1245,7 +1244,13 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
     const draw = now => {
       const p = reduce ? 1 : start ? smooth(0, 5600, now - start) : 0, t = now / 1000, night = smooth(.55, 1, p);
       g.setTransform(K, 0, 0, K, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-      g.drawImage(sky[0], 0, 0, W, H); g.globalAlpha = p; g.drawImage(sky[1], 0, 0, W, H);
+      if (p === 1 && !still) {
+        still = cv(W * K, H * K); const q = still.getContext('2d'); q.scale(K, K);
+        const R1 = Math.max(W * .55, H * .5); q.drawImage(sky[1], 0, 0, W, H); q.globalAlpha = .45; q.drawImage(disc, W * .56 - R1, H * .78 - R1, R1 * 2, R1 * 2); q.globalAlpha = 1; q.drawImage(land[1], 0, 0, W, H);
+        sky = land = null;
+      }
+      if (still) g.drawImage(still, 0, 0, W, H);
+      else { g.drawImage(sky[0], 0, 0, W, H); g.globalAlpha = p; g.drawImage(sky[1], 0, 0, W, H); }
       if (night > 0) {
         g.fillStyle = '#fff4d8';
         stars.forEach(([x, y, r, ph, v]) => { g.globalAlpha = night * (1 - y / (H * .56)) * (.55 + .45 * Math.sin(t * v + ph)); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); });
@@ -1254,8 +1259,10 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
         if (p === 1 && k < 1 && !reduce) { const sx = W * (.12 + (seedy * .37) % .6), sy = H * (.05 + (seedy * .23) % .1), dx = W * .22 + 60, len = .28; const x1 = sx + dx * k, y1 = sy + dx * .3 * k, q = Math.max(0, k - len), f = g.createLinearGradient(sx + dx * q, sy + dx * .3 * q, x1, y1); f.addColorStop(0, 'rgba(255,246,222,0)'); f.addColorStop(1, 'rgba(255,250,235,.95)'); g.globalAlpha = Math.sin(k * Math.PI); g.strokeStyle = f; g.lineWidth = 1.5; g.beginPath(); g.moveTo(sx + dx * q, sy + dx * .3 * q); g.lineTo(x1, y1); g.stroke(); }
       }
       const R = Math.max(W * .55, H * .5), sx = W * .56, sy = H * lerp(.50, .78, p);
-      g.globalAlpha = 1 - .55 * night; g.drawImage(disc, sx - R, sy - R, R * 2, R * 2);
-      g.globalAlpha = 1; g.drawImage(land[0], 0, 0, W, H); g.globalAlpha = p; g.drawImage(land[1], 0, 0, W, H);
+      if (!still) {
+        g.globalAlpha = 1 - .55 * night; g.drawImage(disc, sx - R, sy - R, R * 2, R * 2);
+        g.globalAlpha = 1; g.drawImage(land[0], 0, 0, W, H); g.globalAlpha = p; g.drawImage(land[1], 0, 0, W, H);
+      }
 
       // windows, then the string of lights, each with its own glow
       const on = at => smooth(at, at + .05, p) * (p < at + .05 ? .5 + .5 * Math.sin(now / 24) : 1);
@@ -1278,12 +1285,14 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
     const loop = now => {
       if (!visible) return;
       requestAnimationFrame(loop);
-      if (now - last < (start && now - start < 6000 ? 0 : 32)) return;
+      if (now - last < (!start ? 200 : now - start < 6000 ? 0 : 32)) return;
       last = now; draw(now);
     };
     const wake = () => { if (!W) build(); if (reduce) { draw(performance.now()); return; } if (!visible) { visible = true; requestAnimationFrame(loop); } };
     if (!('IntersectionObserver' in window)) { start = 1; build(); draw(1e5); foot.classList.add('in'); return; }
-    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) wake(); else visible = false; }), { rootMargin: '300px' }).observe(foot);
+    const early = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!W) build(); draw(performance.now()); early.disconnect(); } }), { rootMargin: '500px' });
+    early.observe(foot);
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) wake(); else visible = false; })).observe(foot);
     const begin = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { start = performance.now(); foot.classList.add('in'); begin.disconnect(); } }), { threshold: .45 });
     begin.observe(foot);
     let again = 0;
@@ -1305,7 +1314,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
     timers.forEach(clearTimeout);
     document.body.classList.add('opened', 'framed', 'reveal', 'bloom', 'landed');
     root.classList.remove('locked');
-    gate.remove(); skip.remove(); clearFilm();
+    gate.remove(); gate.replaceChildren(); skip.remove(); clearFilm();
     const layer = document.getElementById('doves'); if (layer) layer.remove();
   };
   const openGate = () => {
@@ -1355,7 +1364,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
       document.body.classList.add('landed');
       document.querySelectorAll('#doves .dove').forEach(d => d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, fill: 'forwards' }).onfinish = () => d.remove());
     });
-    later(T.done, () => { toTop(); root.classList.remove('locked'); skip.classList.remove('on'); later(900, () => skip.remove()); });
+    later(T.done, () => { toTop(); root.classList.remove('locked'); skip.classList.remove('on'); later(900, () => skip.remove()); later(9500, () => { const l = document.getElementById('doves'); if (l) l.remove(); }); });
   };
   skip.addEventListener('click', () => { toTop(); finish(); });
 
@@ -1376,6 +1385,12 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
       addEventListener('keydown', e => { if (!opened && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openGate(); } });
     }
   } catch (err) { finish(); }
+
+  // Endless animations only run where someone can see them
+  if ('IntersectionObserver' in window && !reduce) {
+    const restObs = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('rest', !e.isIntersecting)), { rootMargin: '80px' });
+    document.querySelectorAll('main > section, footer').forEach(el => restObs.observe(el));
+  }
 
   // Reveal sections on scroll
   const rv = document.querySelectorAll('.rv');
@@ -1418,10 +1433,9 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
       const el = document.getElementById(id);
       if (el.textContent === v) return;
       el.textContent = v;
-      if (reduce || !el.animate || document.visibilityState !== 'visible') return;
-      el.getAnimations().forEach(a => a.cancel());
-      const roll = el.animate([{ transform: 'translateY(-30%)', opacity: .2 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
-      setTimeout(() => { try { roll.finish(); } catch (e) {} }, 700);
+      // Only colour and top: transform or opacity would move the digit to a graphics layer of its own,
+      // and on some Macs that layer came back empty when it changed off screen (missing minutes).
+      if (!reduce && el.animate) el.animate([{ color: '#e9c67f', top: '-5px' }, { color: '#f3efe2', top: '0px' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
     });
   };
   tick(); setInterval(tick, 1000);
@@ -1432,15 +1446,6 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
     if (/^https:\/\//.test(url)) {
       const btn = document.getElementById('albumBtn');
       btn.href = url; btn.removeAttribute('aria-disabled'); btn.textContent = 'Fotos hochladen';
-      try {
-        const q = qrcode(0, 'M'); q.addData(url); q.make();
-        const n = q.getModuleCount(), m = 2;
-        let d = '';
-        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c + m} ${r + m}h1v1h-1z`;
-        const box = document.getElementById('qr');
-        box.classList.remove('empty');
-        box.innerHTML = `<svg viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" shape-rendering="crispEdges" role="img" aria-label="QR-Code zum Fotoalbum"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#2f3526"/></svg>`;
-      } catch (e) {}
     }
   }
 
