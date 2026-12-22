@@ -52,20 +52,20 @@ a{color:var(--goldd)}
 
 <!-- ===== Intro: Türen mit Siegel, Licht, Tauben ===== -->
 <style>
-#gate{display:none;position:fixed;inset:0;z-index:50;perspective:1800px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#gate{display:none;position:fixed;inset:0 -6px;z-index:50;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .js #gate{display:block}
-.glow{position:absolute;inset:-15%;background:radial-gradient(closest-side,#fffbef,rgba(255,248,228,.9) 35%,rgba(255,245,222,0));opacity:0;pointer-events:none}
-#gate.open .glow{animation:glow 3.8s ease-in-out .9s both}
-@keyframes glow{0%{opacity:0;transform:scale(.35)}35%{opacity:.85;transform:scale(1)}65%{opacity:.7}100%{opacity:0;transform:scale(1.35)}}
-.door{position:absolute;top:0;bottom:0;width:50%;background:#8a9a77;backface-visibility:hidden;will-change:transform;transition:transform 2.9s cubic-bezier(.55,0,.2,1) 1.25s}
+.door{position:absolute;top:0;bottom:0;width:50%;background:#8a9a77;backface-visibility:hidden;will-change:transform}
 .door svg.vn{position:absolute;inset:0;width:100%;height:100%}
+.mould{position:absolute;inset:12.5% 9%;border:1.5px solid #a9b795;border-right-color:#74835f;border-bottom-color:#74835f;box-shadow:1.5px 1.5px 0 #6f7e5b,inset 1.5px 1.5px 0 #6f7e5b,inset 6px 6px 0 -4.5px #a9b795,inset -6px -6px 0 -4.5px #74835f;opacity:.6}
+.gilt .mould{opacity:1;border-color:#ffdf9c;box-shadow:inset 0 0 0 4.5px transparent,inset 0 0 0 5.5px rgba(255,223,156,.55)}
 .door.l{left:0;transform-origin:left center;box-shadow:inset -10px 0 18px -8px rgba(60,70,45,.35)}
 .door.r{right:0;transform-origin:right center;box-shadow:inset 10px 0 18px -8px rgba(60,70,45,.35)}
-#gate.open .door.l{transform:rotateY(-106deg)}
-#gate.open .door.r{transform:rotateY(106deg)}
-.seam{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;z-index:3;background:linear-gradient(transparent,#fffaf0 22%,#fffaf0 78%,transparent);opacity:0;transform:scaleY(0);pointer-events:none}
-#gate.open .seam{animation:seam 1.8s ease-out .7s both}
-@keyframes seam{0%{opacity:0;transform:scaleY(0)}45%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
+.door .dusk,.door .rim,.door .gilt{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:opacity}
+.door .dusk{background:linear-gradient(to var(--in),#141a0e,#1d2514 55%,#2c341d)}
+.door.l{--in:right}.door.r{--in:left}
+.door .rim{background:linear-gradient(to var(--in),transparent 58%,rgba(255,214,138,.16) 80%,rgba(255,226,165,.55) 96%,#fff3d0)}
+.door .gilt{-webkit-mask-image:linear-gradient(to var(--in),transparent 30%,rgba(0,0,0,.45) 68%,#000);mask-image:linear-gradient(to var(--in),transparent 30%,rgba(0,0,0,.45) 68%,#000)}
+.seam{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;z-index:2;background:linear-gradient(transparent,#fff6dd 18%,#fffdf6 46%,#fff6dd 80%,transparent);opacity:0;pointer-events:none;box-shadow:0 0 10px 2px rgba(255,232,180,.75)}
 #gate{--s:clamp(132px,36vw,196px)}
 .half{position:absolute;top:50%;width:var(--s);height:var(--s);margin-top:calc(var(--s)/-2);transition:transform 1.1s cubic-bezier(.2,.9,.3,1) .78s}
 .door.l .half{right:calc(var(--s)/-2);clip-path:polygon(0 0,50% 0,47% 14%,53% 27%,46% 41%,52% 55%,47% 70%,53% 84%,50% 100%,0 100%)}
@@ -95,7 +95,7 @@ a{color:var(--goldd)}
 @keyframes hintOut{to{opacity:0;visibility:hidden}}
 #gate button{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;cursor:pointer}
 @keyframes pulse{50%{opacity:.55}}
-#doves{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+#doves{position:fixed;inset:0;z-index:47;pointer-events:none;overflow:hidden}
 .dove{position:absolute;left:0;top:0;width:120px;height:96px;color:#6f5a36;will-change:transform,opacity}
 .dove svg,.crest svg{width:100%;height:100%;display:block;overflow:visible}
 .wn{transform-box:view-box;transform-origin:124px 82px;animation:flap 1.9s ease-in-out infinite}
@@ -133,38 +133,30 @@ a{color:var(--goldd)}
 .shock{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;border:2px solid rgba(255,240,200,.95);box-shadow:0 0 18px rgba(255,230,170,.6),inset 0 0 18px rgba(255,230,170,.5);opacity:0;z-index:4;pointer-events:none}
 #gate.open .shock{animation:shock 1s cubic-bezier(.2,.7,.3,1) .76s both}
 @keyframes shock{0%{opacity:.95;transform:scale(.5)}100%{opacity:0;transform:scale(3.6)}}
-.rays{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 3deg,rgba(255,246,220,0) 0deg 6deg,rgba(255,243,210,.6) 8.5deg 10.5deg,rgba(255,246,220,0) 13deg 18deg);-webkit-mask:radial-gradient(closest-side,#000 6%,rgba(0,0,0,.55) 32%,transparent 68%);mask:radial-gradient(closest-side,#000 6%,rgba(0,0,0,.55) 32%,transparent 68%)}
-#gate.open .rays{animation:rays 3.4s ease-out .95s both}
-@keyframes rays{0%{opacity:0;transform:scale(.35) rotate(0deg)}30%{opacity:1}100%{opacity:0;transform:scale(1.3) rotate(16deg)}}
-.door{transition:none}
-#gate.open .door.l{animation:doorL 3.2s .95s both}
-#gate.open .door.r{animation:doorR 3.2s .95s both}
-@keyframes doorL{0%{transform:rotateY(0deg);animation-timing-function:cubic-bezier(.3,0,.4,1)}11%{transform:rotateY(-8deg);animation-timing-function:ease-in-out}19%{transform:rotateY(-5deg);animation-timing-function:cubic-bezier(.5,0,.2,1)}100%{transform:rotateY(-106deg)}}
-@keyframes doorR{0%{transform:rotateY(0deg);animation-timing-function:cubic-bezier(.3,0,.4,1)}11%{transform:rotateY(8deg);animation-timing-function:ease-in-out}19%{transform:rotateY(5deg);animation-timing-function:cubic-bezier(.5,0,.2,1)}100%{transform:rotateY(106deg)}}
-.door::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:rgba(38,46,28,.5)}
-#gate.open .door::after{animation:shade 2.4s ease-in 1.6s both}
-@keyframes shade{to{opacity:1}}
-.door::before{content:"";position:absolute;top:0;bottom:0;width:40%;pointer-events:none;opacity:0;z-index:2}
-.door.l::before{right:0;background:linear-gradient(to left,rgba(255,244,212,.8),transparent)}
-.door.r::before{left:0;background:linear-gradient(to right,rgba(255,244,212,.8),transparent)}
-#gate.open .door::before{animation:rim 2.3s ease-out .85s both}
-@keyframes rim{0%{opacity:0}28%{opacity:1}100%{opacity:0}}
 #gate.open .door.l .half,#gate.open .door.r .half{transition:none;transform:none}
 #gate.open .door.l .half{animation:fallL 1.35s .78s both}
 #gate.open .door.r .half{animation:fallR 1.35s .78s both}
 @keyframes fallL{0%{transform:none;animation-timing-function:cubic-bezier(.2,.8,.4,1)}16%{transform:translate(-30px,-12px) rotate(-14deg);opacity:1;animation-timing-function:cubic-bezier(.5,0,.9,.6)}100%{transform:translate(-70px,62vh) rotate(-80deg);opacity:0}}
 @keyframes fallR{0%{transform:none;animation-timing-function:cubic-bezier(.2,.8,.4,1)}16%{transform:translate(30px,-12px) rotate(14deg);opacity:1;animation-timing-function:cubic-bezier(.5,0,.9,.6)}100%{transform:translate(70px,62vh) rotate(80deg);opacity:0}}
-#gate.open{animation:gshake .34s linear .78s,gpush 3.4s cubic-bezier(.5,0,.8,.6) .9s both}
+#gate.open{animation:gshake .34s linear .78s}
 @keyframes gshake{0%,100%{translate:0 0}20%{translate:-3px 2px}40%{translate:3px -2px}60%{translate:-2px -1px}80%{translate:2px 1px}}
-@keyframes gpush{from{scale:1}to{scale:1.16}}
+/* film layers: the world behind the doors (45), doves (47), doors (50), light shafts (55), bars (65) */
+#world,#shafts{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;display:none}
+#world{z-index:45}
+#shafts{z-index:55}
+#film{position:fixed;inset:0;z-index:65;pointer-events:none;display:none;overflow:hidden}
+#film::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 95% 80% at 50% 46%,rgba(20,24,14,0) 30%,rgba(20,24,14,.05) 48%,rgba(20,24,14,.16) 66%,rgba(20,24,14,.34) 84%,rgba(20,24,14,.5));opacity:var(--v,0)}
+#film i{position:absolute;left:0;right:0;height:8.5%;background:#0f120b}
+#film i:first-of-type{top:0;transform:translateY(calc(-101% + var(--b,0)*101%))}
+#film i:last-of-type{bottom:0;transform:translateY(calc(101% - var(--b,0)*101%))}
+.flare{position:absolute;left:-20%;right:-20%;top:46%;height:3px;margin-top:-1.5px;border-radius:50%;background:linear-gradient(to right,transparent,rgba(255,236,190,.55) 30%,#fffdf5 50%,rgba(255,236,190,.55) 70%,transparent);box-shadow:0 0 22px 5px rgba(255,226,165,.5);opacity:0;pointer-events:none}
+#shafts,#world{opacity:0}
 .spk{position:absolute;left:0;top:0;z-index:5;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#fff6d8;box-shadow:0 0 8px 3px rgba(255,220,150,.75);pointer-events:none}
-.dst{position:absolute;left:0;top:0;z-index:4;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,250,235,.95),rgba(240,214,160,.5) 55%,transparent)}
 </style>
+<canvas id="world" aria-hidden="true"></canvas>
 <div id="gate" aria-hidden="false">
-  <div class="glow"></div>
-  <div class="rays"></div>
-  <div class="door l"><svg class="vn" id="vl" preserveAspectRatio="xMaxYMid slice" viewBox="0 0 400 900" aria-hidden="true"></svg><div class="half" id="hl"></div></div>
-  <div class="door r"><svg class="vn" id="vr" preserveAspectRatio="xMinYMid slice" viewBox="0 0 400 900" aria-hidden="true"></svg><div class="half" id="hr"></div></div>
+  <div class="door l"><svg class="vn" id="vl" preserveAspectRatio="xMaxYMid slice" viewBox="0 0 400 900" aria-hidden="true"></svg><div class="mould"></div><div class="dusk"></div><div class="gilt"><div class="mould"></div><svg class="vn" id="vlg" preserveAspectRatio="xMaxYMid slice" viewBox="0 0 400 900" aria-hidden="true"></svg></div><div class="rim"></div><div class="half" id="hl"></div></div>
+  <div class="door r"><svg class="vn" id="vr" preserveAspectRatio="xMinYMid slice" viewBox="0 0 400 900" aria-hidden="true"></svg><div class="mould"></div><div class="dusk"></div><div class="gilt"><div class="mould"></div><svg class="vn" id="vrg" preserveAspectRatio="xMinYMid slice" viewBox="0 0 400 900" aria-hidden="true"></svg></div><div class="rim"></div><div class="half" id="hr"></div></div>
   <div class="seam"></div>
   <div class="halo"></div>
   <div class="whole" id="sw"></div>
@@ -179,6 +171,8 @@ a{color:var(--goldd)}
   <button type="button" id="openBtn" aria-label="Einladung öffnen"></button>
 </div>
 <div id="doves" aria-hidden="true"></div>
+<canvas id="shafts" aria-hidden="true"></canvas>
+<div id="film" aria-hidden="true"><i></i><div class="flare"></div><i></i></div>
 <button type="button" id="skip">Überspringen</button>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <g id="lf"><path d="M0 0C9-9 25-11 38 0C25 11 9 9 0 0Z"/><path d="M3 0H33" fill="none" stroke="rgba(0,0,0,.13)" stroke-width="1"/></g>
@@ -651,15 +645,17 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
   }
 
   // Embossed doors: shadow, highlight, then body, all in sage
-  function doorArt(el, s0) {
+  function doorArt(el, s0, gilt, inward) {
     seed = s0;
     let v = '';
     for (let k = 0; k < 6; k++) {
-      const x0 = -40 + k * 85 + rnd() * 30, y0 = 920 - rnd() * 40;
-      v += vine([x0, y0, x0 + 120 + rnd()*60, 700, x0 - 40 + rnd()*60, 330, x0 + 90 + rnd()*40, -30], 13, .95 + rnd() * .35, false);
+      const x0 = -40 + k * 85 + rnd() * 30, y0 = 1080 - rnd() * 40;
+      v += vine([x0, y0, x0 + 120 + rnd()*60, 740, x0 - 40 + rnd()*60, 290, x0 + 90 + rnd()*40, -190], 18, .95 + rnd() * .35, false);
     }
     const lay = (dx, dy, c) => `<g transform="translate(${dx} ${dy})" fill="${c}" stroke="${c}">${v}</g>`;
     el.innerHTML = lay(1.8, 2, '#6c7b5a') + lay(-1.2, -1.2, '#b3c19f') + lay(0, 0, '#909f7d');
+    // Same relief lit from the gap between the doors: a gold edge, then the dark body on top
+    gilt.innerHTML = lay(inward * 1.9, -.4, '#ffdf9c') + lay(0, 0, '#5a5a34');
   }
 
   // Botanical corners on the card
@@ -772,13 +768,14 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
     hero.style.transformOrigin = '0 0'; hero.style.willChange = 'transform';
 
     // World path (screen coordinates at zoom 1), ending exactly at the crest
-    const d = `M${-1.35 * W} ${.72 * H}C${-1.0 * W} ${.95 * H} ${-.75 * W} ${.3 * H} ${-.45 * W} ${.4 * H}`
+    const d = `M${-1.35 * W} ${.57 * H}C${-1.05 * W} ${.66 * H} ${-.75 * W} ${.33 * H} ${-.45 * W} ${.4 * H}`
       + `C${-.15 * W} ${.5 * H} ${-.05 * W} ${.64 * H} ${.12 * W} ${.56 * H}`
       + `C${.29 * W} ${.48 * H} ${F.x - .14 * W} ${F.y + .05 * H} ${F.x} ${F.y}`;
     const N = 500, pts = samplePath(svg, d, N);
     const at = p => { const f = clamp(p, 0, 1) * N, i = Math.floor(f), j = Math.min(N, i + 1), r = f - i; return [lerp(pts[i][0], pts[j][0], r), lerp(pts[i][1], pts[j][1], r)]; };
 
-    const T_IN = 1800, T_FLY = 7600, Z_A = 7000, Z_B = 9500;
+    // The doors swing first, then the wind passes behind them, then the doves ride in on it
+    const T_IN = 5100, T_FLY = 6300, Z_A = 9200, Z_B = 11500;
     const Zt = clamp(W / 560, 1.8, 2.8);
     const prog = ms => 1 - Math.pow(1 - clamp((ms - T_IN) / T_FLY, 0, 1), 2.2);
     const wave = (p, ph, amp) => amp * Math.sin(Math.PI * 2 * 3.2 * p + ph) * (1 - smooth(.85, 1, p));
@@ -787,9 +784,9 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
     const posB = ms => { const p = prog(ms), q = at(p), k = smooth(.8, 1, p); return [q[0] + lerp(offS[0], offE[0], k), q[1] + lerp(offS[1], offE[1], k) + wave(p, 1.4, 12)]; };
     const mid = ms => { const a = posF(ms), b = posB(ms); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
     const lead = [.09 * W / Zt, 0];
-    const hold = mid(2600);
+    const hold = mid(T_IN + 800);
     const camera = ms => {
-      const m = mid(ms), f = smooth(2200, 3500, ms);
+      const m = mid(ms), f = smooth(T_IN + 400, T_IN + 1700, ms);
       const follow = [lerp(hold[0], m[0], f) + lead[0], lerp(hold[1], m[1], f) + lead[1]];
       const k = smooth(Z_A, Z_B, ms);
       return { z: Math.pow(Zt, 1 - k), c: [lerp(follow[0], CX, k), lerp(follow[1], CY, k)] };
@@ -823,7 +820,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
       hero.style.transform = ms >= Z_B ? '' : `translate(${(CX - c[0] * z).toFixed(1)}px,${(CY - c[1] * z).toFixed(1)}px) scale(${z.toFixed(4)})`;
 
       const fadeOrbs = 1 - smooth(Z_A, Z_A + 1800, ms);
-      orbs.forEach(o => { const s = sc(o.x, o.y, o.d); o.el.style.transform = `translate(${s[0].toFixed(1)}px,${s[1].toFixed(1)}px) scale(${(z * o.d).toFixed(3)})`; o.el.style.opacity = (fadeOrbs * smooth(T_IN - 400, T_IN + 600, ms)).toFixed(3); });
+      orbs.forEach(o => { const s = sc(o.x, o.y, o.d); o.el.style.transform = `translate(${s[0].toFixed(1)}px,${s[1].toFixed(1)}px) scale(${(z * o.d).toFixed(3)})`; o.el.style.opacity = (fadeOrbs * smooth(Z_A - 1500, Z_A - 200, ms)).toFixed(3); });
 
       const p = prog(ms);
       doves.forEach(([el, pos, endS, rel], i) => {
@@ -861,10 +858,291 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
       const kf = [0, .25, .5, .75, 1].map((t, j) => ({ transform: `translate(${(x0 + Math.sin(j * 1.6 + i) * sway).toFixed(0)}px,${(-30 + t * (H + 60)).toFixed(0)}px) rotate(${(j * 70 + i * 23) % 360}deg)` }));
       pt.animate(kf, { duration: 5600 + rnd() * 2400, delay: Z_B - 1200 + rnd() * 2000, easing: 'linear', fill: 'both' }).onfinish = () => pt.remove();
     }
-    return { framed: Z_A + 300, landed: Z_B - 40, reveal: Z_B + 150, bloom: Z_B + 700, done: Z_B + 900 };
+    return { t0, camera, Z_A, framed: Z_A + 300, landed: Z_B - 40, reveal: Z_B + 150, bloom: Z_B + 700, done: Z_B + 900 };
   }
 
   const gate = document.getElementById('gate');
+
+  // The opening as one film shot. Everything is a function of the time since the tap:
+  // doors swing back into the light, wind crosses behind them from the left, the camera moves through.
+  function cinema({ t0, camera, Z_A }) {
+    const W = innerWidth, H = innerHeight, CX = W / 2, SUN = .46 * H;
+    const world = document.getElementById('world'), shafts = document.getElementById('shafts'), film = document.getElementById('film');
+    const leafL = gate.querySelector('.door.l'), leafR = gate.querySelector('.door.r'), seam = gate.querySelector('.seam'), flare = film.querySelector('.flare');
+    const parts = c => ['dusk', 'gilt', 'rim'].map(k => c.querySelector('.' + k));
+    const [duskL, giltL, rimL] = parts(leafL), [duskR, giltR, rimR] = parts(leafR);
+    const UNLATCH = 1300, SWING = 1750, SWING_T = 3700, GUST = 3450;
+    const P = 1.12 * W, HW = W / 2 + 6;
+    gate.style.perspective = P + 'px';
+    [world, shafts, film].forEach(el => { el.style.display = 'block'; });
+    seed = 97;
+
+    const cv = (w, h) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; };
+    let K = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.1e6 / (W * H)));
+    world.width = Math.round(W * K); world.height = Math.round(H * K);
+    const g = world.getContext('2d');
+
+    // ----- Landscape: morning haze over the hills of Kernscheid, painted once per layer -----
+    const reach = CX - camera(0).c[0];               // how far the camera travels to the right
+    const at0 = depth => reach * depth;              // layer offset at the start of the shot
+    const U = Math.min(W / 393, H / 340, 2.3), HEAD = 40 + 78 * U;
+    const hill = (depth, base, waves, top, low, paint) => {
+      const w = W * 1.3 + reach * depth, h = H * 1.12 - base + HEAD, c = cv(w * K, h * K), x = c.getContext('2d');
+      x.scale(K, K); x.translate(W * .15, HEAD - base);
+      const y = px => base + waves.reduce((a, [amp, len, ph]) => a + amp * H * Math.sin(px / (len * Math.max(W, 520)) + ph), 0);
+      const path = () => { x.beginPath(); x.moveTo(-W * .15, H * 1.2); for (let px = -W * .15; px <= w; px += 4) x.lineTo(px, y(px)); x.lineTo(w, H * 1.2); x.closePath(); };
+      const f = x.createLinearGradient(0, base - .05 * H, 0, base + .2 * H);
+      f.addColorStop(0, top); f.addColorStop(1, low);
+      if (paint) paint(x, y);
+      path(); x.fillStyle = f; x.fill();
+      x.strokeStyle = 'rgba(255,240,200,.55)'; x.lineWidth = 1.2; x.stroke();
+      return { c, depth, w, h, y0: base - HEAD };
+    };
+    const trees = (x, y, from, to, n, col, size) => {
+      x.fillStyle = col;
+      for (let i = 0; i < n; i++) {
+        const px = from + (to - from) * (i + rnd() * .8) / n, wide = size * (.8 + rnd() * 2.6), tall = size * (.8 + rnd() * .7), m = Math.round(5 + wide / size * 4);
+        for (let j = 0; j < m; j++) {
+          const u = (rnd() + rnd()) - 1, qx = px + u * wide, q = tall * (.32 + rnd() * .3), top = tall * (1 - .7 * u * u) * (.55 + rnd() * .6);
+          x.beginPath(); x.ellipse(qx, y(qx) - top + q * .4, q * (.8 + rnd() * .3), q, 0, 0, 7); x.fill();
+          x.fillRect(qx - q * .75, y(qx) - top + q * .3, q * 1.5, top - q * .3 + 2);
+        }
+      }
+    };
+    const church = (x, px, py, u, col) => {
+      x.save(); x.translate(px, py); x.scale(u, u); x.fillStyle = col;
+      x.beginPath(); x.moveTo(-26, 4); x.lineTo(-26, -13); x.lineTo(-9, -25); x.lineTo(8, -13); x.lineTo(8, 4); x.fill();
+      x.beginPath(); x.rect(7, -36, 11, 40); x.fill();
+      x.beginPath(); x.moveTo(5, -35); x.lineTo(12.5, -60); x.lineTo(20, -35); x.fill();
+      x.strokeStyle = col; x.lineWidth = 1.3; x.beginPath(); x.moveTo(12.5, -59); x.lineTo(12.5, -69); x.moveTo(9.3, -65.5); x.lineTo(15.7, -65.5); x.stroke();
+      x.restore();
+    };
+    const hills = [
+      hill(.10, .575 * H, [[.018, .34, 1.2], [.008, .13, .4]], '#e3d6b1', '#f3e9cd'),
+      hill(.20, .635 * H, [[.022, .27, 2.6], [.007, .1, 1.9]], '#cdc79f', '#eadfbd', (x, y) => trees(x, y, at0(.2) - .4 * W, at0(.2) + 1.5 * W, 12, '#cac49b', 7 * U)),
+      hill(.34, .70 * H, [[.026, .3, at0(.34) ? -at0(.34) / (.3 * Math.max(W, 520)) - 1 : 0], [.005, .09, 0]], '#a6a878', '#d9d0a6', (x, y) => {
+        const px = at0(.34) + .69 * W;
+        trees(x, y, at0(.34) - .3 * W, px - 40 * U, 7, '#a3a575', 9 * U);
+        trees(x, y, px + 34 * U, at0(.34) + 1.5 * W, 6, '#a3a575', 9 * U);
+        church(x, px, y(px) + 3, .92 * U, '#8f8a5f');
+      }),
+      hill(.55, .80 * H, [[.022, .25, .8], [.006, .08, 2.2]], '#848a60', '#b0ae7e', (x, y) => trees(x, y, at0(.55) - .3 * W, at0(.55) + 1.6 * W, 7, '#7d835a', 12 * U))
+    ];
+    const sky = cv(8, H * K), sx = sky.getContext('2d'), sg = sx.createLinearGradient(0, 0, 0, H * K);
+    [[0, '#a9b09a'], [.16, '#c3bf9f'], [.32, '#e6d2a6'], [.47, '#f9e6bb'], [.6, '#fdefc9'], [1, '#e9dcb4']].forEach(([o, c]) => sg.addColorStop(o, c));
+    sx.fillStyle = sg; sx.fillRect(0, 0, 8, H * K);
+    const glowOf = (r, stops) => { const c = cv(r * 2, r * 2), x = c.getContext('2d'), f = x.createRadialGradient(r, r, 0, r, r, r); stops.forEach(([o, k]) => f.addColorStop(o, k)); x.fillStyle = f; x.fillRect(0, 0, r * 2, r * 2); return c; };
+    const sun = glowOf(256, [[0, 'rgba(255,255,252,1)'], [.055, 'rgba(255,254,246,1)'], [.085, 'rgba(255,250,230,.86)'], [.15, 'rgba(255,245,214,.62)'], [.34, 'rgba(255,236,186,.34)'], [1, 'rgba(255,234,184,0)']]);
+    const mist = glowOf(128, [[0, 'rgba(255,248,226,.8)'], [.5, 'rgba(255,246,222,.32)'], [1, 'rgba(255,246,222,0)']]);
+
+    const cloud = (() => {
+      const c = cv(512, 128), x = c.getContext('2d');
+      for (let i = 0; i < 70; i++) { const u = rnd() + rnd() - 1, r = 12 + rnd() * 24, w = r * (2.4 + rnd() * 2.6), h = r * (.8 + rnd() * .7); x.globalAlpha = .07 + rnd() * .12; x.drawImage(mist, 256 + u * 190 - w / 2, 70 + (rnd() - .6) * 62 * (1 - Math.abs(u)) - h / 2, w, h); }
+      return c;
+    })();
+    const deck = [[.1, .17, 1.5, .05], [.86, .24, 1.25, .06], [.3, .33, 1.1, .045], [1.0, .40, 1.2, .035]];
+
+    // ----- Wind: one gust, then a breeze that carries the doves -----
+    const wind = ms => .1 + smooth(GUST, GUST + 600, ms) * (1 - .8 * smooth(GUST + 1900, GUST + 3600, ms));
+    const blown = [0]; for (let i = 1; i <= 280; i++) blown.push(blown[i - 1] + wind(i * 50) * .05);
+    const drift = ms => { const f = clamp(ms / 50, 0, 279.9), i = Math.floor(f); return lerp(blown[i], blown[i + 1], f - i); };
+
+    // Petal and leaf sprites, sharp and out of focus (canvas blur is not available in older Safari)
+    const sprite = (draw, soft) => {
+      const c = cv(64, 64), x = c.getContext('2d'); x.translate(32, 32); draw(x);
+      if (!soft) return c;
+      const s = cv(soft, soft), y = s.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(c, 0, 0, soft, soft);
+      const o = cv(64, 64), z = o.getContext('2d'); z.imageSmoothingQuality = 'high'; z.drawImage(s, 0, 0, 64, 64); return o;
+    };
+    const petal = (a, b) => x => { const f = x.createLinearGradient(-20, 0, 20, 0); f.addColorStop(0, a); f.addColorStop(1, b); x.fillStyle = f; x.beginPath(); x.moveTo(-20, 0); x.bezierCurveTo(-10, -17, 14, -15, 21, -3); x.bezierCurveTo(17, 12, -8, 14, -20, 0); x.fill(); };
+    const leaf = (a, b) => x => { x.fillStyle = a; x.beginPath(); x.moveTo(-23, 0); x.quadraticCurveTo(-2, -15, 23, 0); x.quadraticCurveTo(-2, 15, -23, 0); x.fill(); x.strokeStyle = b; x.lineWidth = 1.6; x.beginPath(); x.moveTo(-21, 0); x.lineTo(21, 0); x.stroke(); };
+    const art = [petal('#d08f74', '#f0c3a6'), petal('#c47d68', '#eab49a'), petal('#fff6e2', '#e2bd7c'), leaf('#6f7a4a', '#a9ae78'), leaf('#9a7d3c', '#d6ba76'), petal('#e6b795', '#fdebd6')];
+    const kit = art.map(d => [sprite(d), sprite(d, 16), sprite(d, 8)]);
+
+    const flyers = [];
+    const small = W < 700;
+    // Each stream enters low on the left and climbs to the right, exactly the line the doves take afterwards
+    const streams = [
+      { y: .74, climb: .40, wave: .045, ph: .3, loop: .085, at: .30, r: .055 },
+      { y: .60, climb: .34, wave: .050, ph: 2.1, loop: 0, at: .4, r: .045 },
+      { y: .86, climb: .46, wave: .035, ph: 4.0, loop: .06, at: .46, r: .05 }
+    ];
+    const addFlyer = (b, dur, z, st) => flyers.push({ b, dur, z, st, y: H * (.18 + rnd() * .74), rise: H * (.06 + rnd() * .2), amp: H * (.015 + rnd() * .035), f: 2 + rnd() * 3, ph: rnd() * 6.3, k: Math.floor(rnd() * art.length), spin: (rnd() - .5) * 16, flip: 5 + rnd() * 9, rad: .25 + Math.pow(rnd(), .7), turn: 7 + rnd() * 5 });
+    for (let i = 0; i < (small ? 190 : 320); i++) { const z = Math.pow(rnd(), 1.5) * .8; addFlyer(GUST + i % 3 * 260 + Math.pow(rnd(), 1.15) * 1600, 1350 * (.9 + rnd() * .22), z, streams[i % 3]); }
+    for (let i = 0; i < (small ? 46 : 80); i++) { const z = Math.pow(rnd(), 1.3); addFlyer(GUST - 100 + Math.pow(rnd(), 1.2) * 2700, lerp(1900, 850, z) * (.85 + rnd() * .4), z, null); }
+    for (let i = 0; i < (small ? 26 : 44); i++) { const z = Math.pow(rnd(), 1.5); addFlyer(5700 + rnd() * 3600, lerp(5200, 2900, z), z, null); }
+    const M = .12 * W + 60;
+    const along = (c, s) => {
+      const a = 6.283 * smooth(c.at, c.at + .32, s), R = c.loop * H;
+      return [-M + s * (W + 2 * M) - R * Math.sin(a) * 1.25, H * (c.y - c.climb * Math.pow(s, 1.15) + c.wave * Math.sin(s * 6.8 + c.ph)) - R * (1 - Math.cos(a))];
+    };
+    const spot = (o, ms) => {
+      const s = (ms - o.b) / o.dur;
+      if (!o.st) return [-M + s * (W + 2 * M), o.y - o.rise * s + o.amp * Math.sin(s * o.f * 3 + o.ph)];
+      const p = along(o.st, s), a = o.ph + s * o.turn, R = o.st.r * H * o.rad * (.7 + .6 * s);
+      return [p[0] + Math.cos(a) * R * .55, p[1] + Math.sin(a) * R];
+    };
+    // Gold dust strung along a few streamlines, so the gust itself becomes visible
+    const strands = Array.from({ length: small ? 9 : 14 }, (_, i) => ({ b: GUST - 120 + i * 150 + rnd() * 120, st: streams[i % 3], dy: (rnd() - .5) * H * .13, dur: 1350 + rnd() * 300, dots: Array.from({ length: 38 }, () => [rnd(), (rnd() - .5) * (rnd() < .3 ? 26 : 8), .5 + rnd() * 1.5]) }));
+
+    // Tall grass in front, bending as the gust runs through it
+    const blades = [];
+    for (let i = 0; i < Math.min(420, (W * 1.2 + reach * .8) / 3.4); i++) blades.push({ x: -.1 * W + rnd() * (W * 1.2 + reach * .8), h: H * (.055 + Math.pow(rnd(), 2) * .13), w: 1 + rnd() * 1.9, ph: rnd() * 6.3, seed: rnd() < .22, gold: rnd() < .3 });
+
+    // ----- Light shafts: a tiny picture of the gap, smeared outward from the sun -----
+    const Q = 230 / Math.max(W, H), sw = Math.ceil(W * Q), sh = Math.ceil(H * Q);
+    shafts.width = sw; shafts.height = sh;
+    const out = shafts.getContext('2d');
+    let A = cv(sw, sh), B = cv(sw, sh);
+    const slats = Array.from({ length: 34 }, (_, i) => ({ a: i / 34 * 6.283 + rnd() * .16, w: .03 + rnd() * .062, k: .55 + rnd() * .45, v: (rnd() - .5) * .16, r: .05 + rnd() * .05 }));
+
+    const heavy = x => { x = clamp(x, 0, 1); x = Math.pow(x, 1.12); return x * x * x * (x * (6 * x - 15) + 10); };
+    const swingAt = ms => {
+      const u = (ms - UNLATCH) / 1000, latch = u <= 0 ? 0 : 2.6 * (1 - Math.exp(-u * 11) * Math.cos(u * 26));
+      return latch + 80 * heavy((ms - SWING) / SWING_T);
+    };
+    const dolly = ms => P * .6 * smooth(SWING + 1100, SWING + 5300, ms);
+    const edge = (deg, D) => { const r = deg * Math.PI / 180, z = D - HW * Math.sin(r); return (HW * Math.cos(r) - HW) * P / (P - z); };
+
+    const paintWorld = (ms, off) => {
+      const push = smooth(SWING, SWING + 5200, ms), sway = Math.sin(ms / 900) * 1.2;
+      g.setTransform(K, 0, 0, K, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      g.drawImage(sky, 0, 0, W, H);
+      const sr = Math.max(W, H * .62) * (.78 + .05 * push);
+      g.drawImage(sun, CX - off * .03 - sr, SUN - sr, sr * 2, sr * 2);
+      const wide = drift(ms);
+      deck.forEach(([cx, cy, cw, d], i) => { const w = cw * Math.max(W, .5 * H), span = W + 2 * w, x = (((cx + .5) * W + w + off * d + wide * W * .03) % span) - w; g.globalAlpha = .95; g.drawImage(cloud, x - w / 2, cy * H - w * .13, w, w * .26); });
+      g.globalAlpha = 1;
+      hills.forEach((l, i) => {
+        const k = 1 + push * (.03 + l.depth * .22), x = -.15 * W - at0(l.depth) + off * l.depth + sway * l.depth;
+        g.setTransform(K * k, 0, 0, K * k, K * CX * (1 - k), K * SUN * (1 - k));
+        g.drawImage(l.c, x, l.y0, l.w, l.h);
+        // haze between the ridges, dragged along by the wind
+        for (let j = 0; j < 3; j++) {
+          const mw = W * (1.1 + .25 * j), span = W + 2 * mw, mx = ((j * .41 + i * .23) * span + wide * W * (.16 + .1 * i) + off * l.depth) % span - mw;
+          g.globalAlpha = .55 - i * .07;
+          g.drawImage(mist, mx, l.y0 + HEAD + H * (.015 + .02 * j), mw, H * .13);
+        }
+        g.globalAlpha = 1;
+      });
+      g.setTransform(K, 0, 0, K, 0, 0);
+
+      // gold dust along the streamlines
+      strands.forEach(o => {
+        const s0 = (ms - o.b) / o.dur; if (s0 < 0 || s0 > 1.7) return;
+        o.dots.forEach(([lag, sp, r]) => {
+          const s = s0 - lag * .55; if (s < 0 || s > 1.05) return;
+          const [x, y0] = along(o.st, s), y = y0 + o.dy * (.6 + .6 * s) + sp * (.4 + s);
+          g.globalAlpha = (1 - lag) * .95 * smooth(0, .1, s) * (1 - smooth(.85, 1.05, s));
+          g.fillStyle = r > 1.3 ? '#fffbe9' : '#c08f3f';
+          g.beginPath(); g.arc(x, y, r * Math.sqrt(U), 0, 7); g.fill();
+        });
+      });
+
+      // petals and leaves, near ones larger, softer and faster
+      const seen = [];
+      flyers.forEach(o => {
+        const s = (ms - o.b) / o.dur; if (s < 0 || s > 1) return;
+        const p = spot(o, ms), q = spot(o, ms - 26), vx = p[0] - q[0], vy = p[1] - q[1], v = Math.hypot(vx, vy);
+        const size = (12.5 + o.z * o.z * 50) * Math.sqrt(U), img = kit[o.k][o.z > .82 ? 2 : o.z > .55 ? 1 : 0], t = (ms - o.b) / 1000;
+        const dir = Math.atan2(vy, vx), st = 1 + Math.min(2.2, v * .42 / size);
+        g.setTransform(K, 0, 0, K, K * p[0], K * p[1]);
+        g.rotate(dir); g.scale(st, 1); g.rotate(-dir);
+        g.rotate(o.ph + o.spin * t); g.scale(1, .3 + .7 * Math.abs(Math.sin(t * o.flip + o.ph)));
+        g.globalAlpha = Math.pow(st, -.45) * (o.z > .82 ? .82 : 1);
+        g.drawImage(img, -size / 2, -size / 2, size, size);
+        seen.push([p[0], p[1], size]);
+      });
+      g.setTransform(K, 0, 0, K, 0, 0); g.globalAlpha = 1;
+
+      // grass
+      const k = 1 + push * .16, ox = -(at0(.8) - off * .8), by = H * 1.03;
+      g.lineCap = 'round';
+      blades.forEach(b => {
+        const x = CX + (b.x + ox - CX) * k; if (x < -60 || x > W + 60) return;
+        const late = ms - x / W * 420, w = wind(late), bend = w * (.62 + .2 * Math.sin(late / 95 + b.ph)) + .05 * Math.sin(ms / 620 + b.ph);
+        const h = b.h * k, tx = x + h * bend * 1.05, ty = by - h * (1 - .34 * bend * bend);
+        g.strokeStyle = b.gold ? '#a8935a' : '#535c38'; g.lineWidth = b.w * U * .8;
+        g.beginPath(); g.moveTo(x, by); g.quadraticCurveTo(x + h * bend * .22, by - h * .62, tx, ty); g.stroke();
+        if (b.seed) { g.fillStyle = b.gold ? '#d9bd7c' : '#7b7a4b'; g.beginPath(); g.ellipse(tx, ty, 1.9 * U, 5.2 * U, bend * 1.2, 0, 7); g.fill(); }
+      });
+
+      // the eye adjusts: blinding at first, then the valley appears
+      const white = 1 - smooth(SWING + 700, SWING + 2100, ms);
+      if (white > 0) { g.globalAlpha = white; g.fillStyle = '#fff8e4'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+      return seen;
+    };
+
+    const paintShafts = (ms, xl, xr, seen) => {
+      let a = A.getContext('2d'), b = B.getContext('2d');
+      const L = CX + xl, R = CX + xr, min = 2.2 / Q * .5;
+      const l = Math.min(L, CX - min), r = Math.max(R, CX + min);
+      a.setTransform(1, 0, 0, 1, 0, 0); a.globalCompositeOperation = 'source-over'; a.globalAlpha = 1; a.clearRect(0, 0, sw, sh);
+      a.save(); a.scale(Q, Q); a.beginPath(); a.rect(l, 0, r - l, H); a.clip();
+      const f = a.createRadialGradient(CX, SUN, 0, CX, SUN, H * .62);
+      const dim = .46 + .54 / (1 + Math.pow((r - l) / (W * .16), 2));
+      [[0, 1], [.1, .95], [.2, .6], [.5, .24], [1, .06]].forEach(([o, v]) => f.addColorStop(o, `rgba(255,232,184,${(v * dim).toFixed(3)})`));
+      a.fillStyle = f; a.fillRect(0, 0, W, H);
+      a.globalCompositeOperation = 'destination-out';
+      // haze of uneven density: thin wedges that turn slowly, plus the shadows of passing petals
+      slats.forEach(c => { const an = c.a + c.v * ms / 1000; a.globalAlpha = c.k; a.beginPath(); a.moveTo(CX + Math.cos(an) * c.r * H, SUN + Math.sin(an) * c.r * H); a.arc(CX, SUN, H, an - c.w, an + c.w); a.fill(); });
+      a.globalAlpha = .5; seen.forEach(([x, y, d]) => { if (d > 11 && Math.hypot(x - CX, y - SUN) > H * .07) { a.beginPath(); a.arc(x, y, Math.min(7, d * .28), 0, 7); a.fill(); } });
+      a.restore();
+      let src = A, dst = B;
+      for (let i = 1; i <= 6; i++) {
+        const c = dst.getContext('2d'), z = Math.exp(1.55 / Math.pow(2, i)), x = CX * Q, y = SUN * Q;
+        c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, sw, sh);
+        c.globalCompositeOperation = 'lighter'; c.globalAlpha = .5; c.drawImage(src, 0, 0);
+        c.setTransform(z, 0, 0, z, x * (1 - z), y * (1 - z)); c.drawImage(src, 0, 0);
+        [src, dst] = [dst, src];
+      }
+      out.globalCompositeOperation = 'source-over'; out.clearRect(0, 0, sw, sh);
+      out.globalCompositeOperation = 'lighter'; out.drawImage(src, 0, 0); out.globalAlpha = .45; out.drawImage(src, 0, 0); out.globalAlpha = 1;
+    };
+
+    let gateGone = false, last = 0, slow = 0, light = false;
+    const roll = now => {
+      const ms = now - t0;
+      if (!world.isConnected) return;
+      if (ms > SWING && !light) {
+        slow += last && now - last > 30 ? 1 : slow > 0 ? -.5 : 0;
+        if (slow > 9) { light = true; K *= .6; world.width = Math.round(W * K); world.height = Math.round(H * K); for (let i = flyers.length - 1; i >= 0; i -= 2) flyers.splice(i, 1); }
+      }
+      last = now;
+      const off = camera(Math.max(0, ms)).c[0] - (CX - reach);
+
+      // bars and vignette
+      const bars = smooth(700, 1700, ms) * (1 - smooth(Z_A + 300, Z_A + 1700, ms));
+      film.style.setProperty('--b', bars.toFixed(4)); film.style.setProperty('--v', (bars * .9 * (1 - smooth(Z_A - 1500, Z_A + 100, ms))).toFixed(3));
+
+      if (ms > 850) {
+        const D = dolly(ms), aL = swingAt(ms), aR = swingAt(ms - 120) * .985, xl = edge(aL, D), xr = -edge(aR, D);
+        const jolt = ms > UNLATCH ? Math.exp(-(ms - UNLATCH) / 130) * Math.sin((ms - UNLATCH) / 17) : 0;
+        const seen = ms > SWING - 200 ? paintWorld(ms, off) : [];
+        world.style.opacity = (1 - smooth(Z_A - 1500, Z_A + 700, ms)).toFixed(3);
+        if (!gateGone) {
+          gate.style.transform = `translate(${(jolt * 2.4).toFixed(2)}px,${(jolt * 1.4).toFixed(2)}px)`;
+          leafL.style.transform = `translateZ(${D.toFixed(1)}px) rotateY(${aL.toFixed(3)}deg)`;
+          leafR.style.transform = `translateZ(${D.toFixed(1)}px) rotateY(${(-aR).toFixed(3)}deg)`;
+          const night = smooth(800, 1500, ms) * .5 + smooth(SWING, SWING + 1500, ms) * .38, lit = smooth(UNLATCH - 250, SWING + 900, ms), fade = 1 - .35 * smooth(SWING + 2200, SWING + 3800, ms);
+          duskL.style.opacity = duskR.style.opacity = night.toFixed(3);
+          giltL.style.opacity = giltR.style.opacity = (lit * fade).toFixed(3);
+          rimL.style.opacity = rimR.style.opacity = (lit * fade).toFixed(3);
+          const gap = xr - xl;
+          seam.style.opacity = (smooth(900, UNLATCH + 150, ms) * (1 - smooth(1.5, 7, gap))).toFixed(3);
+          const fl = smooth(UNLATCH - 60, UNLATCH + 160, ms) * (1 - smooth(UNLATCH + 500, UNLATCH + 2100, ms));
+          flare.style.opacity = fl.toFixed(3); flare.style.transform = `scaleX(${(.3 + .7 * smooth(UNLATCH - 60, UNLATCH + 700, ms)).toFixed(3)})`;
+          paintShafts(ms, xl, xr, seen);
+          shafts.style.opacity = (smooth(950, UNLATCH + 500, ms) * (1 - .35 * smooth(SWING + 1500, SWING + 2400, ms)) * (1 - smooth(SWING + 2900, SWING + 5000, ms))).toFixed(3);
+          if (ms > SWING + 5300) { gateGone = true; gate.remove(); shafts.remove(); }
+        }
+      }
+      if (ms > Z_A + 1800) { world.remove(); film.remove(); return; }
+      requestAnimationFrame(roll);
+    };
+    requestAnimationFrame(roll);
+  }
+
   const root = document.documentElement;
   const skip = document.getElementById('skip');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -875,11 +1153,12 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
     scrollTo({ top: 0, left: 0, behavior: 'instant' });
     root.style.scrollBehavior = '';
   };
+  const clearFilm = () => ['world', 'shafts', 'film'].forEach(id => { const el = document.getElementById(id); if (el) el.remove(); });
   const finish = () => {
     timers.forEach(clearTimeout);
     document.body.classList.add('opened', 'framed', 'reveal', 'bloom', 'landed');
     root.classList.remove('locked');
-    gate.remove(); skip.remove();
+    gate.remove(); skip.remove(); clearFilm();
     const layer = document.getElementById('doves'); if (layer) layer.remove();
   };
   const openGate = () => {
@@ -916,24 +1195,11 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
           { transform: `translate(${x0 + Math.cos(a) * v}px,${y0 + Math.sin(a) * v + 30}px) scale(.3)`, opacity: 0 }
         ], { duration: 800 + Math.random() * 600, delay: 760 + Math.random() * 80, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'both' }).onfinish = () => s.remove();
       }
-      for (let i = 0; i < 26; i++) {
-        const p = document.createElement('div'), sz = 6 + Math.random() * 14, dir = i % 2 ? 1 : -1;
-        p.className = 'dst';
-        p.style.cssText = `width:${sz}px;height:${sz}px;margin:${-sz / 2}px 0 0 ${-sz / 2}px`;
-        gate.appendChild(p);
-        const x0 = W / 2 + dir * Math.random() * 8, y0 = H * (.18 + Math.random() * .64);
-        const x1 = x0 + dir * W * (.3 + Math.random() * .45), y1 = y0 + (y0 - H / 2) * (.3 + Math.random() * .5);
-        p.animate([
-          { transform: `translate(${x0}px,${y0}px) scale(.3)`, opacity: 0 },
-          { opacity: .95, offset: .25 },
-          { transform: `translate(${x1}px,${y1}px) scale(2.2)`, opacity: 0 }
-        ], { duration: 1500 + Math.random() * 800, delay: 1050 + Math.random() * 1300, easing: 'cubic-bezier(.4,0,.7,.6)', fill: 'both' }).onfinish = () => p.remove();
-      }
       later(770, () => { try { if (navigator.vibrate) navigator.vibrate([14, 30, 22]); } catch (e) {} });
     } catch (e) {}
     let T;
     try { T = choreography(); } catch (e) { T = { framed: 3000, reveal: 3300, landed: 3300, bloom: 3800, done: 4000 }; }
-    later(4200, () => gate.remove());
+    later(60, () => { try { cinema(T); } catch (e) { clearFilm(); gate.remove(); } });
     later(2600, () => skip.classList.add('on'));
     later(T.framed, () => document.body.classList.add('framed'));
     later(T.reveal, () => document.body.classList.add('reveal'));
@@ -954,8 +1220,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
       root.classList.add('locked');
       toTop();
       addEventListener('load', () => { if (!opened) toTop(); });
-      doorArt(document.getElementById('vl'), 21);
-      doorArt(document.getElementById('vr'), 37);
+      doorArt(document.getElementById('vl'), 21, document.getElementById('vlg'), 1);
+      doorArt(document.getElementById('vr'), 37, document.getElementById('vrg'), -1);
       document.getElementById('hl').innerHTML = seal('a');
       document.getElementById('hr').innerHTML = seal('b');
       document.getElementById('sw').innerHTML = seal('c') + `<svg class="cracks" viewBox="0 0 200 200" aria-hidden="true"><g clip-path="url(#cpc)">${['glw', 'core'].map(k => `<path class="${k} m" pathLength="1" d="M100 14L95 40L105 62L93 88L104 112L95 138L106 164L100 188"/>${['M95 40L80 46L69 41', 'M105 62L122 57L135 66', 'M93 88L76 97L66 94', 'M104 112L124 118L137 111', 'M95 138L80 147L72 160', 'M106 164L121 171'].map(b => `<path class="${k} b" pathLength="1" d="${b}"/>`).join('')}`).join('')}</g></svg>`;
