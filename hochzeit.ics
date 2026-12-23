@@ -10,6 +10,10 @@ DTSTART:20270619T123000Z
 DTEND:20270620T000000Z
 SUMMARY:Hochzeit Anna & Leonardo
 LOCATION:Kirche St. Katharina\, Trier-Kernscheid
+GEO:49.72423;6.68456
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="Franzenheimer Straße 8, 5
+ 4296 Trier, Deutschland";X-APPLE-RADIUS=70;X-TITLE="Kirche St. Katharina, 
+ Trier-Kernscheid":geo:49.72423,6.68456
 DESCRIPTION:Kirchliche Trauung um 14:30 Uhr\, danach Feier im Bürgerhaus Kernscheid.
 BEGIN:VALARM
 TRIGGER:-P1D
